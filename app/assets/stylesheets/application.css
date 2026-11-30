@@ -342,6 +342,57 @@ dd { margin: 0.15rem 0 0; font-family: var(--serif); font-size: 1.3rem; }
   outline-offset: 2px;
 }
 
+nav form.nav-form { display: inline; margin: 0; }
+
+nav button.nav-button {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  min-height: 0;
+  padding: 0.55rem 0.8rem;
+  font-weight: 400;
+  border-radius: 999px;
+}
+
+.auth-card { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.auth-card h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.auth-card .choice { margin-top: 0.8rem; }
+.auth-card .actions { margin-top: 1rem; }
+
+.google-form { margin: 0.4rem 0 0.8rem; }
+.google-form .button { width: 100%; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--muted);
+  margin: 1.2rem 0 0.8rem;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.button.danger, input.button.danger {
+  background: var(--danger);
+  color: white;
+}
+
+.danger-zone { border-color: #e4c4bf; }
+
+code { font-size: 0.92em; }
+
 @media (max-width: 720px) {
   .header-bar { align-items: flex-start; flex-direction: column; }
 }

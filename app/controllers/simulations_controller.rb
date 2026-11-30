@@ -4,7 +4,7 @@ class SimulationsController < ApplicationController
   end
 
   def create
-    @simulation = Simulation.new(simulation_params)
+    @simulation = current_user.simulations.new(simulation_params)
     if @simulation.save
       redirect_to @simulation, notice: "Cálculo pronto. Confira o que o paciente paga e o que você recebe."
     else
@@ -14,24 +14,24 @@ class SimulationsController < ApplicationController
   end
 
   def show
-    @simulation = Simulation.find(params[:id])
+    @simulation = current_user.simulations.find(params[:id])
   end
 
   def destroy
-    Simulation.find(params[:id]).destroy!
+    current_user.simulations.find(params[:id]).destroy!
     redirect_to simulations_path, notice: "Cálculo apagado."
   end
 
   private
     def load_form
       @premises = TaxPremise.ordered
-      @simulation ||= Simulation.new(
+      @simulation ||= current_user.simulations.new(
         period: "session",
         quantity: 1,
         pass_through: true,
         tax_premise: TaxPremise.current
       )
-      @recent = Simulation.recent
+      @recent = current_user.simulations.recent
     end
 
     def simulation_params

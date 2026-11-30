@@ -1,6 +1,15 @@
 require "application_system_test_case"
 
 class CalculationsTest < ApplicationSystemTestCase
+  setup do
+    visit root_path
+    click_button "Sair" if page.has_button?("Sair", wait: 0)
+    visit login_path
+    fill_in "E-mail", with: users(:ana).email
+    fill_in "Senha", with: "senha-segura-12"
+    click_button "Entrar"
+  end
+
   test "calcula a sessao de 150 e mostra paciente e liquido" do
     visit root_path
 

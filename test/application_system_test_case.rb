@@ -5,7 +5,18 @@ module ChromeResetCompat
   def reset!
     super
   rescue Selenium::WebDriver::Error::InvalidArgumentError
-    browser.navigate.to("about:blank")
+    nil
+  ensure
+    clear_cookies_on_app_host
+  end
+
+  def clear_cookies_on_app_host
+    return unless @browser
+
+    @browser.navigate.to("http://#{Capybara.server_host}:#{Capybara.server_port}/")
+    @browser.manage.delete_all_cookies
+  rescue StandardError
+    nil
   end
 end
 

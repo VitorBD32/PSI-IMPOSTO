@@ -2,6 +2,8 @@ require "test_helper"
 
 class SimulationsFlowTest < ActionDispatch::IntegrationTest
   test "calcular uma sessao com repasse salva e exibe o resultado" do
+    sign_in
+
     assert_difference -> { Simulation.count }, 1 do
       post simulations_path, params: {
         simulation: {
@@ -22,6 +24,8 @@ class SimulationsFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "valor invalido volta para o formulario com o erro" do
+    sign_in
+
     assert_no_difference -> { Simulation.count } do
       post simulations_path, params: {
         simulation: {
@@ -39,7 +43,9 @@ class SimulationsFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "apaga um calculo salvo" do
+    sign_in
     simulation = Simulation.create!(
+      user: users(:ana),
       tax_premise: tax_premises(:regular_2027),
       amount: "3000",
       period: "month",

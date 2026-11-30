@@ -1,0 +1,41 @@
+<% content_for(:title) { "Privacidade" } %>
+
+<article class="panel">
+  <p class="eyebrow">LGPD</p>
+  <h1>Política de privacidade</h1>
+  <p>Versão <%= User::CONSENT_VERSION %>. Esta calculadora trata dados pessoais nos termos da Lei nº 13.709/2018.</p>
+
+  <h2>Quem trata</h2>
+  <p>O controlador é quem disponibiliza esta instalação da calculadora. A aplicação não envia os cálculos para um terceiro de publicidade e não vende cadastro.</p>
+
+  <h2>Para que serve</h2>
+  <p>Os dados existem para autenticar a conta e mostrar a você, e só a você, as simulações de CBS/IBS e o checklist que você gravar. A base é o seu consentimento e a execução do serviço que você pediu.</p>
+
+  <h2>O que é coletado</h2>
+  <ul>
+    <li>Nome e e-mail.</li>
+    <li>Senha, apenas como hash. A senha em claro não fica no banco nem no log.</li>
+    <li>Se você entrar com o Google, o identificador da conta Google e o e-mail já verificado por ele. O token de acesso do Google não é gravado.</li>
+    <li>Data e versão do consentimento.</li>
+    <li>Valores e opções das simulações e respostas do checklist que você salvar.</li>
+  </ul>
+  <p>Não pedimos nome de paciente, diagnóstico, CPF do paciente nem documento de saúde. Não grave esse tipo de informação nos campos livres.</p>
+
+  <h2>Com quem é compartilhado</h2>
+  <p>O login com Google, se você escolher esse caminho, acontece no Google. Nesse caso o Google recebe o pedido de autenticação e pode tratar o acesso fora do Brasil, segundo a política do próprio Google. O restante fica no banco desta instalação.</p>
+
+  <h2>Por quanto tempo</h2>
+  <p>Enquanto a conta existir. Ao apagar a conta, o cadastro, as simulações e o checklist são excluídos. A sessão expira em 12 horas de inatividade do cookie.</p>
+
+  <h2>Os seus direitos</h2>
+  <p>Você pode baixar os dados da conta, trocar a senha quando a entrada for por e-mail e apagar a conta na página Conta. Também pode pedir correção do e-mail a quem opera esta instalação. O acesso aos cálculos é restrito à sessão autenticada da própria conta.</p>
+
+  <h2>Cuidados de segurança</h2>
+  <ul>
+    <li>Senha com no mínimo 12 caracteres e hash bcrypt.</li>
+    <li>Cookie de sessão HttpOnly, SameSite e, em produção, Secure, com troca de sessão no login e na troca de senha.</li>
+    <li>Proteção contra CSRF, limite de tentativas de entrada e cabeçalhos que bloqueiam incorporação da página e conteúdo ativo de terceiros.</li>
+    <li>Cada conta só lê e apaga os próprios cálculos.</li>
+  </ul>
+  <p>Esta página descreve as medidas do sistema. Ela não substitui uma auditoria formal nem um parecer jurídico.</p>
+</article>

@@ -2,6 +2,7 @@ require "test_helper"
 
 class ChecklistsFlowTest < ActionDispatch::IntegrationTest
   test "checklist incompleto explica os itens em aberto" do
+    sign_in
     post checklists_path, params: {
       checklist: {
         receita_saude: false,
@@ -19,6 +20,7 @@ class ChecklistsFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "checklist sem resposta devolve o formulario" do
+    sign_in
     post checklists_path, params: { checklist: { receita_saude: true } }
 
     assert_response :unprocessable_entity

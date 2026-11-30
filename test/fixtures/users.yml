@@ -1,0 +1,17 @@
+ana:
+  name: Ana Lima
+  email: ana@example.com
+  provider: password
+  password_digest: <%= BCrypt::Password.create("senha-segura-12", cost: 4) %>
+  session_token: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  consent_at: 2026-11-30 12:00:00
+  consent_version: "2026-11-30"
+
+bia:
+  name: Bia Souza
+  email: bia@example.com
+  provider: password
+  password_digest: <%= BCrypt::Password.create("senha-segura-12", cost: 4) %>
+  session_token: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  consent_at: 2026-11-30 12:00:00
+  consent_version: "2026-11-30"

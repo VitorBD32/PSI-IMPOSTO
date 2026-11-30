@@ -17,6 +17,7 @@ class Simulation < ApplicationRecord
   include DecimalInput
 
   belongs_to :tax_premise
+  belongs_to :user, optional: true
 
   parses_decimal :amount, :monthly_revenue
 

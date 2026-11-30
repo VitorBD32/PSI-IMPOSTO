@@ -1,5 +1,24 @@
 Rails.application.routes.draw do
   root "simulations#index"
+
+  get "entrar", to: "sessions#new", as: :login
+  post "entrar", to: "sessions#create"
+  delete "sair", to: "sessions#destroy", as: :logout
+
+  get "cadastro", to: "registrations#new", as: :signup
+  post "cadastro", to: "registrations#create"
+  get "cadastro/google", to: "registrations#google", as: :google_signup
+  post "cadastro/google", to: "registrations#google_create"
+
+  get "auth/google_oauth2/callback", to: "sessions#google"
+  get "auth/failure", to: "sessions#failure"
+
+  get "privacidade", to: "privacy#show", as: :privacy
+  get "conta", to: "accounts#show", as: :account
+  patch "conta/senha", to: "accounts#update_password", as: :account_password
+  get "conta/dados", to: "accounts#export", as: :account_export
+  delete "conta", to: "accounts#destroy"
+
   resources :simulations, only: %i[ index create show destroy ]
   resources :checklists, only: %i[ new create show ]
   get "premissas", to: "pages#premises", as: :premises

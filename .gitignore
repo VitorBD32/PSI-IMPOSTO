@@ -15,6 +15,7 @@
 !/app/assets/builds/.keep
 .env
 .env.*
+!.env.example
 .pgdata
 *.rbc
 node_modules

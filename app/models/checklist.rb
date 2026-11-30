@@ -1,4 +1,6 @@
 class Checklist < ApplicationRecord
+  belongs_to :user, optional: true
+
   QUESTIONS = {
     receita_saude: "Recibo de toda sessão no Receita Saúde?",
     carne_leao: "Carnê-leão pago todo mês?",

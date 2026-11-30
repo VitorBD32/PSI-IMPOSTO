@@ -1,0 +1,9 @@
+<% content_for(:title) { "Confirmar conta Google" } %>
+
+<section class="panel auth-card">
+  <p class="eyebrow">Google</p>
+  <h1>Confirme a conta antes de guardar dados</h1>
+  <p class="lede">O Google verificou <strong><%= @signup["email"] %></strong>. A calculadora ainda não gravou essa conta.</p>
+
+  <%= render "form", user: @user, url: google_signup_path, submit: "Criar conta com Google", google: true %>
+</section>

@@ -1,0 +1,39 @@
+<% content_for(:title) { "Entrar" } %>
+
+<section class="panel auth-card">
+  <p class="eyebrow">Conta da calculadora</p>
+  <h1>Entre para ver só os seus cálculos</h1>
+  <p class="lede">O valor das sessões fica ligado à sua conta. Outra pessoa, mesmo usando este computador depois, não vê esses dados sem a senha.</p>
+
+  <%= form_with url: login_path do |form| %>
+    <div class="honeypot" aria-hidden="true">
+      <%= label_tag :fax_number, "Fax" %>
+      <%= text_field_tag :fax_number, nil, tabindex: -1, autocomplete: "off" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email, "E-mail" %>
+      <%= form.email_field :email, required: true, autocomplete: "username", maxlength: 255, spellcheck: false %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Senha" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit "Entrar" %>
+    </div>
+  <% end %>
+
+  <% if ENV["GOOGLE_CLIENT_ID"].present? && ENV["GOOGLE_CLIENT_SECRET"].present? %>
+    <div class="divider"><span>ou</span></div>
+    <%= button_to "Continuar com Google", "/auth/google_oauth2", class: "button ghost", form_class: "google-form" %>
+    <p class="hint">O Google só confirma o e-mail. A conta nova só é criada depois que você aceita a política de privacidade.</p>
+  <% elsif Rails.env.development? %>
+    <p class="hint">O botão do Google aparece quando <code>GOOGLE_CLIENT_ID</code> e <code>GOOGLE_CLIENT_SECRET</code> estão definidos no ambiente.</p>
+  <% end %>
+
+  <p>Ainda não tem conta? <%= link_to "Fazer cadastro", signup_path %>.</p>
+  <p class="hint"><%= link_to "Política de privacidade", privacy_path %>.</p>
+</section>

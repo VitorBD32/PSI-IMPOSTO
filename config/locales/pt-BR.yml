@@ -20,3 +20,9 @@ pt-BR:
         income_tax_filed: "Declaração de imposto de renda"
         iss_current: "ISS"
         inss_individual: "INSS"
+      user:
+        name: "Nome"
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação da senha"
+        consent_version: "Política de privacidade"

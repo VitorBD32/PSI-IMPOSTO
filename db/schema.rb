@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_30_120000) do
+ActiveRecord::Schema[8.0].define(version: 2026_11_30_143000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_120000) do
     t.boolean "inss_individual", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.index ["user_id"], name: "index_checklists_on_user_id"
   end
 
   create_table "simulations", force: :cascade do |t|
@@ -45,7 +47,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_120000) do
     t.string "nano_status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
     t.index ["tax_premise_id"], name: "index_simulations_on_tax_premise_id"
+    t.index ["user_id"], name: "index_simulations_on_user_id"
   end
 
   create_table "tax_premises", force: :cascade do |t|
@@ -65,5 +69,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_120000) do
     t.index ["year"], name: "index_tax_premises_on_year", unique: true
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "password_digest"
+    t.string "provider", default: "password", null: false
+    t.string "google_uid"
+    t.string "session_token", null: false
+    t.datetime "consent_at", null: false
+    t.string "consent_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
+    t.index ["session_token"], name: "index_users_on_session_token", unique: true
+  end
+
+  add_foreign_key "checklists", "users"
   add_foreign_key "simulations", "tax_premises"
+  add_foreign_key "simulations", "users"
 end

@@ -1,0 +1,11 @@
+<% content_for(:title) { "Cadastro" } %>
+
+<section class="panel auth-card">
+  <p class="eyebrow">Cadastro</p>
+  <h1>Crie sua conta com e-mail e senha</h1>
+  <p class="lede">Guardamos o nome, o e-mail e a senha protegida por hash. Não pedimos dados do paciente.</p>
+
+  <%= render "form", user: @user, url: signup_path, submit: "Criar conta" %>
+
+  <p>Já tem conta? <%= link_to "Entrar", login_path %>.</p>
+</section>

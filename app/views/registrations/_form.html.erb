@@ -1,0 +1,54 @@
+<%= form_with model: user, url: url do |form| %>
+  <% if user.errors.any? %>
+    <div class="banner error" role="alert" tabindex="-1">
+      <h2>Revise os campos antes de criar a conta</h2>
+      <ul>
+        <% user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="honeypot" aria-hidden="true">
+    <%= label_tag :fax_number, "Fax" %>
+    <%= text_field_tag :fax_number, nil, tabindex: -1, autocomplete: "off" %>
+  </div>
+
+  <% unless local_assigns[:google] %>
+    <div class="field">
+      <%= form.label :name, "Nome" %>
+      <%= form.text_field :name, required: true, autocomplete: "name", maxlength: 120 %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email, "E-mail" %>
+      <%= form.email_field :email, required: true, autocomplete: "email", maxlength: 255, spellcheck: false %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Senha" %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %>
+      <p class="hint">Mínimo de 12 caracteres. Use uma senha que você não repete em outro site.</p>
+    </div>
+
+    <div class="field">
+      <%= form.label :password_confirmation, "Confirme a senha" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72 %>
+    </div>
+  <% end %>
+
+  <label class="choice">
+    <%= check_box_tag "user[adult]", "1", params.dig(:user, :adult) == "1" %>
+    <span>Sou maior de 18 anos.</span>
+  </label>
+
+  <label class="choice">
+    <%= check_box_tag "user[accepted_privacy]", "1", params.dig(:user, :accepted_privacy) == "1" %>
+    <span>Li e aceito a <%= link_to "política de privacidade", privacy_path %>.</span>
+  </label>
+
+  <div class="actions">
+    <%= form.submit submit %>
+  </div>
+<% end %>
