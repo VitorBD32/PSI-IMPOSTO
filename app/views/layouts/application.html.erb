@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <title><%= content_for(:title) || "CBS e IBS para psicólogos" %></title>
+    <title><%= content_for(:title) || "PSI Tributos" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Calcule CBS e IBS do atendimento psicológico com a redução de 60% prevista para os serviços de saúde.">
     <%= csrf_meta_tags %>
@@ -9,6 +9,9 @@
     <%= yield :head %>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <% if current_user %>
+      <script src="/feedback.js" defer></script>
+    <% end %>
   </head>
 
   <body class="<%= ["entry-page", @entry_scene].compact.join(" ") if @entry_page %>">
@@ -18,7 +21,7 @@
         <a class="brand" href="<%= root_path %>">
           <span class="brand-mark" aria-hidden="true"></span>
           <span>
-            <strong>Sessão e tributo</strong>
+            <strong>PSI Tributos</strong>
             <small>CBS e IBS do psicólogo autônomo</small>
           </span>
         </a>
@@ -54,5 +57,8 @@
         <p><%= link_to "Política de privacidade", privacy_path %></p>
       </div>
     </footer>
+    <% if current_user %>
+      <%= render "feedbacks/dialog" %>
+    <% end %>
   </body>
 </html>

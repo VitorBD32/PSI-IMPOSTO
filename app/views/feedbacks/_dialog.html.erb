@@ -1,0 +1,28 @@
+<button type="button" class="feedback-open" data-open-dialog="feedback-dialog">Sugerir melhoria</button>
+
+<dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-titulo">
+  <form method="dialog" class="feedback-head">
+    <h2 id="feedback-titulo">Sugestão de melhoria</h2>
+    <button type="submit" class="dialog-close" aria-label="Fechar">Fechar</button>
+  </form>
+  <p>Conte o que facilitaria o cálculo do CBS e do IBS. O comentário fica ligado à sua conta e sai quando você apaga o cadastro.</p>
+
+  <%= form_with model: Feedback.new, url: feedbacks_path, class: "feedback-form" do |form| %>
+    <%= form.label :message, "Seu comentário" %>
+    <%= form.text_area :message, required: true, minlength: 8, maxlength: 1000, rows: 4, placeholder: "Ex.: quero comparar duas sessões lado a lado" %>
+    <%= form.submit "Enviar comentário" %>
+  <% end %>
+
+  <% comments = current_user.feedbacks.recent %>
+  <% if comments.any? %>
+    <h3>Seus últimos comentários</h3>
+    <ul class="feedback-list">
+      <% comments.each do |comment| %>
+        <li>
+          <p><%= comment.message %></p>
+          <small><%= l(comment.created_at, format: :short) %></small>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</dialog>

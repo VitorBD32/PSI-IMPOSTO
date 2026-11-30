@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   get "conta/dados", to: "accounts#export", as: :account_export
   delete "conta", to: "accounts#destroy"
 
+  resources :feedbacks, only: :create
   resources :simulations, only: %i[ index create show destroy ]
   resources :checklists, only: %i[ new create show ]
   get "premissas", to: "pages#premises", as: :premises

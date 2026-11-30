@@ -1,9 +1,26 @@
-<% content_for(:title) { "Entrar" } %>
+<% content_for(:title) { "PSI Tributos" } %>
+<% content_for :head do %>
+  <script src="/entry.js" defer></script>
+<% end %>
 
 <section class="panel auth-card">
-  <p class="eyebrow">Conta da calculadora</p>
-  <h1>Entre para ver só os seus cálculos</h1>
-  <p class="lede">O valor das sessões fica ligado à sua conta. Outra pessoa, mesmo usando este computador depois, não vê esses dados sem a senha.</p>
+  <p class="eyebrow">Para o psicólogo autônomo</p>
+  <h1>PSI Tributos</h1>
+  <p class="lede">Calcula o CBS e o IBS da sessão, com a redução de 60%. Você vê o que o paciente paga e o que fica com você.</p>
+
+  <div class="purpose">
+    <input type="radio" name="finalidade" id="finalidade-calcular" checked>
+    <input type="radio" name="finalidade" id="finalidade-preco">
+    <input type="radio" name="finalidade" id="finalidade-conta">
+    <div class="purpose-tabs" role="radiogroup" aria-label="Para que serve">
+      <label for="finalidade-calcular">Calcular</label>
+      <label for="finalidade-preco">Preço</label>
+      <label for="finalidade-conta">Sua conta</label>
+    </div>
+    <p class="purpose-text text-calcular">Informe o valor da sessão, do mês ou do ano e veja o tributo na hora.</p>
+    <p class="purpose-text text-preco">Compare o tributo por fora, pago pelo paciente, ou por dentro, saído do seu valor.</p>
+    <p class="purpose-text text-conta">Os cálculos ficam só na sua conta. Outra pessoa não vê sem a senha.</p>
+  </div>
 
   <%= form_with url: login_path, class: "entry-form" do |form| %>
     <div class="honeypot" aria-hidden="true">
@@ -18,7 +35,10 @@
 
     <div class="field">
       <%= form.label :password, "Senha" %>
-      <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, placeholder: "Senha" %>
+      <div class="password-row">
+        <%= form.password_field :password, id: "senha", required: true, autocomplete: "current-password", maxlength: 72, placeholder: "Senha" %>
+        <button type="button" class="show-password" data-toggle-password="senha" aria-pressed="false">Mostrar</button>
+      </div>
     </div>
 
     <%= form.submit "Entrar", class: "entry-submit" %>

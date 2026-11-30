@@ -406,9 +406,66 @@ body.entry-page .auth-card .eyebrow {
 }
 
 body.entry-page .auth-card h1 {
-  max-width: 11em;
-  font-size: clamp(2.05rem, 4vw, 2.55rem);
+  max-width: none;
+  font-size: clamp(2.15rem, 4vw, 2.7rem);
   color: #1b2a26;
+}
+
+body.entry-page .purpose input { position: absolute; opacity: 0; pointer-events: none; }
+
+body.entry-page .purpose-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.55rem;
+}
+
+body.entry-page .purpose-tabs label {
+  flex: 1;
+  margin: 0;
+  padding: 0.45rem 0.4rem;
+  border: 1px solid #e4ddd0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c2421;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+body.entry-page .purpose-tabs label:hover { border-color: #0f6e64; }
+
+body.entry-page #finalidade-calcular:checked ~ .purpose-tabs label[for="finalidade-calcular"],
+body.entry-page #finalidade-preco:checked ~ .purpose-tabs label[for="finalidade-preco"],
+body.entry-page #finalidade-conta:checked ~ .purpose-tabs label[for="finalidade-conta"],
+body.entry-page #finalidade-calcular:focus-visible ~ .purpose-tabs label[for="finalidade-calcular"],
+body.entry-page #finalidade-preco:focus-visible ~ .purpose-tabs label[for="finalidade-preco"],
+body.entry-page #finalidade-conta:focus-visible ~ .purpose-tabs label[for="finalidade-conta"] {
+  background: #0f6e64;
+  border-color: #0f6e64;
+  color: #fff;
+}
+
+body.entry-page .purpose-text { display: none; margin: 0 0 1rem; color: #3e4a45; font-size: 0.95rem; }
+body.entry-page #finalidade-calcular:checked ~ .text-calcular,
+body.entry-page #finalidade-preco:checked ~ .text-preco,
+body.entry-page #finalidade-conta:checked ~ .text-conta { display: block; }
+
+body.entry-page .password-row { position: relative; }
+
+body.entry-page .password-row input { padding-right: 5.4rem; }
+
+body.entry-page .show-password {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 0;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #0f6e64;
+  font-size: 0.85rem;
 }
 
 body.entry-page .auth-card .lede {
@@ -473,6 +530,65 @@ body.entry-page nav a[aria-current="page"] {
   height: 1px;
   background: var(--line);
 }
+
+.feedback-open {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 6;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.feedback-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  border: 0;
+  border-radius: 1.2rem;
+  padding: 1.2rem 1.3rem 1.4rem;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.feedback-dialog::backdrop { background: rgb(28 36 33 / 45%); }
+
+.feedback-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.feedback-head h2 { margin: 0; }
+
+.dialog-close {
+  min-height: 0;
+  background: transparent;
+  color: var(--teal-dark);
+  border: 1px solid #c9ddd9;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #cfc5b2;
+  border-radius: 0.8rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.feedback-list { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.feedback-list li {
+  padding: 0.7rem 0.8rem;
+  margin-top: 0.45rem;
+  background: var(--mint);
+  border-radius: 0.7rem;
+}
+.feedback-list p { margin: 0; }
+.feedback-list small { color: var(--muted); }
 
 .honeypot {
   position: absolute;

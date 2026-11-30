@@ -9,6 +9,7 @@ class User < ApplicationRecord
 
   has_many :simulations, dependent: :destroy
   has_many :checklists, dependent: :destroy
+  has_many :feedbacks, dependent: :destroy
 
   attr_accessor :adult
 
@@ -66,6 +67,9 @@ class User < ApplicationRecord
       checklists: checklists.order(:id).map { |checklist|
         answers = Checklist::QUESTIONS.keys.index_with { |question| checklist.public_send(question) }
         answers.merge(id: checklist.id)
+      },
+      comentarios: feedbacks.order(:id).map { |feedback|
+        { id: feedback.id, mensagem: feedback.message, criado_em: feedback.created_at&.iso8601 }
       }
     }
   end

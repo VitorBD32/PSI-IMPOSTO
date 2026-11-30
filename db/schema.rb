@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_30_143000) do
+ActiveRecord::Schema[8.0].define(version: 2026_11_30_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,6 +24,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_143000) do
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["user_id"], name: "index_checklists_on_user_id"
+  end
+
+  create_table "feedbacks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.text "message", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_feedbacks_on_user_id"
   end
 
   create_table "simulations", force: :cascade do |t|
@@ -86,6 +94,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_143000) do
   end
 
   add_foreign_key "checklists", "users"
+  add_foreign_key "feedbacks", "users"
   add_foreign_key "simulations", "tax_premises"
   add_foreign_key "simulations", "users"
 end

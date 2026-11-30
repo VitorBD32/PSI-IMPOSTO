@@ -20,6 +20,8 @@ pt-BR:
         income_tax_filed: "Declaração de imposto de renda"
         iss_current: "ISS"
         inss_individual: "INSS"
+      feedback:
+        message: "Comentário"
       user:
         name: "Nome"
         email: "E-mail"
