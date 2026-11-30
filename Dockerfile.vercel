@@ -3,7 +3,6 @@ FROM ruby:3.4-slim
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     build-essential \
     libpq-dev \
-    libsqlite3-dev \
     libyaml-dev \
     pkg-config \
   && rm -rf /var/lib/apt/lists/*
@@ -19,7 +18,7 @@ COPY Gemfile Gemfile.lock ./
 RUN bundle install
 
 COPY . .
-RUN SECRET_KEY_BASE=assets bundle exec rails assets:precompile \
+RUN RAILS_ASSETS_PRECOMPILE=1 SECRET_KEY_BASE=assets bundle exec rails assets:precompile \
   && chmod +x bin/docker-entrypoint \
   && mkdir -p tmp/pids
 

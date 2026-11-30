@@ -71,8 +71,10 @@ class RegistrationsController < ApplicationController
 
   private
     def build_password_user
-      user = User.new(registration_params.merge(provider: "password", adult: params.dig(:user, :adult)))
-      if params.dig(:user, :accepted_privacy) == "1"
+      permitted = registration_params
+      accepted_privacy = permitted.delete(:accepted_privacy)
+      user = User.new(permitted.merge(provider: "password"))
+      if accepted_privacy == "1"
         user.consent_at = Time.current
         user.consent_version = User::CONSENT_VERSION
       end
@@ -80,7 +82,7 @@ class RegistrationsController < ApplicationController
     end
 
     def registration_params
-      params.require(:user).permit(:name, :email, :password, :password_confirmation)
+      params.require(:user).permit(:name, :email, :password, :password_confirmation, :adult, :accepted_privacy)
     end
 
     def use_entry_scene
