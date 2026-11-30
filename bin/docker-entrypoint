@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+mkdir -p tmp/pids
+
+if [ -z "${SECRET_KEY_BASE:-}" ]; then
+  SECRET_KEY_BASE="$(bundle exec rails secret)"
+  export SECRET_KEY_BASE
+fi
+
+bundle exec rails db:prepare
+bundle exec rails db:seed
+
+exec bundle exec rails server -b 0.0.0.0 -p "${PORT:-80}"

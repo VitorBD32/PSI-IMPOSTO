@@ -1,0 +1,2 @@
+Dockerfile.vercel text eol=lf
+bin/docker-entrypoint text eol=lf

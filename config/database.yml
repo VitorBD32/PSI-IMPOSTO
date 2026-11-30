@@ -79,8 +79,14 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
+# Com DATABASE_URL, a produção usa PostgreSQL.
+# Sem essa variável, o container da Vercel sobe com SQLite em disco temporário
+# para a calculadora responder em vez de falhar na conexão.
 production:
-  <<: *default
-  database: calculadora_tributos_psicologos_production
-  username: calculadora_tributos_psicologos
-  password: <%= ENV["CALCULADORA_TRIBUTOS_PSICOLOGOS_DATABASE_PASSWORD"] %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  <% if ENV["DATABASE_URL"].present? %>
+  url: <%= ENV["DATABASE_URL"] %>
+  <% else %>
+  adapter: sqlite3
+  database: /tmp/calculadora_production.sqlite3
+  <% end %>

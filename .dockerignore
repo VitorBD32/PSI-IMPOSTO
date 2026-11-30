@@ -1,0 +1,7 @@
+.git
+.github
+tmp
+log
+storage
+.pgdata
+node_modules

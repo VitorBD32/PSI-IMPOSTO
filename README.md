@@ -27,6 +27,12 @@ bin/rails server
 
 Abra http://localhost:3000
 
+## Vercel
+
+A Vercel só entrega a aplicação se existir um `Dockerfile.vercel` na raiz. Sem ele, o deploy publica a pasta `public` e a página inicial responde 404.
+
+Para guardar os cálculos entre reinícios, defina `DATABASE_URL` com um PostgreSQL e `SECRET_KEY_BASE` nas variáveis do projeto. Sem `DATABASE_URL`, o container sobe com um SQLite temporário.
+
 ## Testes
 
 ```powershell
