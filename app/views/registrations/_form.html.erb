@@ -1,4 +1,4 @@
-<%= form_with model: user, url: url do |form| %>
+<%= form_with model: user, url: url, class: "entry-form" do |form| %>
   <% if user.errors.any? %>
     <div class="banner error" role="alert" tabindex="-1">
       <h2>Revise os campos antes de criar a conta</h2>

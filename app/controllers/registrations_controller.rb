@@ -8,6 +8,7 @@ class RegistrationsController < ApplicationController
   def new
     redirect_to root_path if current_user
     @user = User.new
+    use_entry_scene
   end
 
   def create
@@ -16,6 +17,7 @@ class RegistrationsController < ApplicationController
       return
     end
 
+    use_entry_scene
     @user = build_password_user
     if @user.save
       redirect_to begin_session(@user), notice: "Conta criada. Os cálculos ficam só com você."
@@ -79,6 +81,11 @@ class RegistrationsController < ApplicationController
 
     def registration_params
       params.require(:user).permit(:name, :email, :password, :password_confirmation)
+    end
+
+    def use_entry_scene
+      @entry_page = true
+      @entry_scene = "scene-sofa"
     end
 
     def fresh_google_signup

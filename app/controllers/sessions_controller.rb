@@ -7,6 +7,8 @@ class SessionsController < ApplicationController
 
   def new
     redirect_to root_path if current_user
+    @entry_page = true
+    @entry_scene = "scene-chair"
   end
 
   def create

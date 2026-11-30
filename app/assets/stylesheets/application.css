@@ -359,6 +359,122 @@ nav button.nav-button {
 .auth-card .choice { margin-top: 0.8rem; }
 .auth-card .actions { margin-top: 1rem; }
 
+body.entry-page {
+  background-color: #f3eee6;
+  background-image: url("/images/entrada-cadeira.jpg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+body.entry-page.scene-sofa {
+  background-image: url("/images/entrada-sofa.jpg");
+}
+
+body.entry-page::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: min(40rem, 68vw);
+  transform: translateX(-50%);
+  background: #f4efe6;
+}
+
+body.entry-page .site-header,
+body.entry-page main {
+  position: relative;
+  z-index: 1;
+}
+
+body.entry-page .site-header {
+  background: #f6f3ec;
+  border-bottom-color: transparent;
+}
+
+body.entry-page .site-footer { display: none; }
+
+body.entry-page main.wrap {
+  width: min(26.5rem, calc(100% - 2rem));
+  min-height: calc(100vh - 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 0 2.5rem;
+}
+
+body.entry-page .banner { margin-top: 0; }
+
+body.entry-page .auth-card {
+  width: 100%;
+  max-width: 26.5rem;
+  margin: 0;
+  padding: 2.1rem 1.8rem 1.5rem;
+  border: 0;
+  border-radius: 1.35rem;
+  background: #fffdf9;
+  box-shadow: 0 22px 50px rgb(48 42 32 / 8%);
+}
+
+body.entry-page .auth-card .eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+body.entry-page .auth-card h1 {
+  max-width: 11em;
+  font-size: clamp(2.05rem, 4vw, 2.55rem);
+  color: #1b2a26;
+}
+
+body.entry-page .auth-card .lede {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #6e766f;
+}
+
+body.entry-page .entry-form label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+body.entry-page .entry-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]) {
+  background: #f6f3ec;
+  border: 1px solid #e7e0d4;
+  border-radius: 0.75rem;
+  min-height: 2.85rem;
+}
+
+body.entry-page .entry-form input::placeholder { color: #b3ab9e; }
+
+body.entry-page .entry-form input[type="submit"] {
+  width: 100%;
+  margin-top: 1.15rem;
+  background: #0f6e64;
+  color: #fff;
+  border-color: transparent;
+  border-radius: 999px;
+}
+
+body.entry-page .entry-submit:hover { background: #0c5c54; }
+
+body.entry-page .entry-links {
+  margin: 0.85rem 0 0;
+  font-size: 0.98rem;
+}
+
+body.entry-page .entry-links a {
+  color: #0f6e64;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+body.entry-page nav a[aria-current="page"] {
+  background: #17332f;
+}
+
 .google-form { margin: 0.4rem 0 0.8rem; }
 .google-form .button { width: 100%; }
 

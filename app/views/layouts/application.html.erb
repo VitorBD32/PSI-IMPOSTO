@@ -11,7 +11,7 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
   </head>
 
-  <body>
+  <body class="<%= ["entry-page", @entry_scene].compact.join(" ") if @entry_page %>">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header">
       <div class="wrap header-bar">
