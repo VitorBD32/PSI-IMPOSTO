@@ -1,0 +1,54 @@
+require "application_system_test_case"
+
+class CalculationsTest < ApplicationSystemTestCase
+  test "calcula a sessao de 150 e mostra paciente e liquido" do
+    visit root_path
+
+    assert_selector "h1", text: "Calcule o tributo da sessão com a redução de 60%"
+    fill_in "Valor a calcular", with: "150,00"
+    choose "Uma sessão"
+    choose "Repassar ao paciente"
+    click_button "Calcular tributos"
+
+    assert_selector "h1", text: "Resultado"
+    assert_text "R$ 6,78"
+    assert_text "R$ 156,78"
+    assert_text "R$ 6,72"
+    assert_text "R$ 0,06"
+    assert_text "Absorvendo o tributo, o paciente continuaria pagando R$ 150,00 e você ficaria com R$ 143,51."
+  end
+
+  test "exemplo do mes de 6000 confere a reducao" do
+    visit root_path
+    click_button "Mês de R$ 6.000"
+
+    assert_text "R$ 271,20"
+    assert_text "R$ 678,00"
+    assert_text "acima de R$ 40.500,00"
+  end
+
+  test "valor zerado permanece no formulario com alerta" do
+    visit root_path
+    fill_in "Valor a calcular", with: "0"
+    click_button "Calcular tributos"
+
+    assert_selector "h1", text: "Calcule o tributo da sessão com a redução de 60%"
+    assert_text "Revise os campos antes de calcular"
+    assert_text "precisa ser maior que zero"
+  end
+
+  test "checklist percorre as cinco perguntas" do
+    visit new_checklist_path
+
+    choose "Não", name: "checklist[receita_saude]"
+    choose "Sim", name: "checklist[carne_leao]"
+    choose "Sim", name: "checklist[income_tax_filed]"
+    choose "Sim", name: "checklist[iss_current]"
+    choose "Não", name: "checklist[inss_individual]"
+    click_button "Ver o que falta"
+
+    assert_text "2 pontos para acertar"
+    assert_text "Recibo de toda sessão no Receita Saúde?"
+    assert_text "INSS como contribuinte individual?"
+  end
+end

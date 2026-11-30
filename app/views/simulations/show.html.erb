@@ -1,0 +1,94 @@
+<% content_for(:title) { "Resultado do cálculo" } %>
+<% opposite = @simulation.opposite %>
+
+<article class="result">
+  <p class="eyebrow"><%= @simulation.tax_premise.name %></p>
+  <h1>Resultado</h1>
+  <p class="lede"><%= @simulation.pricing_sentence %></p>
+
+  <% if @simulation.tax_premise.informative_only %>
+    <p class="banner status" role="status">Estes percentuais de 2026 são informativos. A cartilha registra que não há pagamento nesse ano para quem cumpre as obrigações.</p>
+  <% end %>
+
+  <div class="stats">
+    <section>
+      <h2>Tributo total</h2>
+      <p class="figure"><%= reais(@simulation.tax_total) %></p>
+      <p>CBS <%= reais(@simulation.cbs_amount) %> + IBS <%= reais(@simulation.ibs_amount) %></p>
+    </section>
+    <section>
+      <h2>Paciente paga</h2>
+      <p class="figure"><%= reais(@simulation.patient_pays) %></p>
+      <p>Valor da base: <%= reais(@simulation.base_amount) %></p>
+    </section>
+    <section>
+      <h2>Você fica com</h2>
+      <p class="figure"><%= reais(@simulation.psychologist_keeps) %></p>
+      <p><%= @simulation.pass_through ? "Igual ao valor combinado, porque o tributo foi por fora." : "Já descontado o tributo que saiu de dentro do preço." %></p>
+    </section>
+  </div>
+
+  <table>
+    <caption>Composição do tributo sobre <%= reais(@simulation.base_amount) %></caption>
+    <thead>
+      <tr>
+        <th scope="col">Tributo</th>
+        <th scope="col">Alíquota</th>
+        <th scope="col">Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">CBS</th>
+        <td><%= percentual(@simulation.cbs_rate) %></td>
+        <td><%= reais(@simulation.cbs_amount) %></td>
+      </tr>
+      <tr>
+        <th scope="row">IBS</th>
+        <td><%= percentual(@simulation.ibs_rate) %></td>
+        <td><%= reais(@simulation.ibs_amount) %></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">Total</th>
+        <td><%= percentual(@simulation.effective_rate) %></td>
+        <td><%= reais(@simulation.tax_total) %></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <% if @simulation.tax_premise.applies_reduction %>
+    <p class="callout">
+      Sem a redução de 60%, este mesmo valor geraria <%= reais(@simulation.tax_without_reduction) %> de tributo.
+      A redução deixa a conta <%= reais(@simulation.tax_without_reduction - @simulation.tax_total) %> menor.
+      Aluguel de sala, plataformas e testes podem gerar créditos; esta conta não os abate.
+    </p>
+  <% end %>
+
+  <section class="callout" aria-labelledby="outra-forma">
+    <h2 id="outra-forma">Se a escolha fosse a outra</h2>
+    <% if @simulation.pass_through %>
+      <p>Absorvendo o tributo, o paciente continuaria pagando <%= reais(opposite.patient_pays) %> e você ficaria com <%= reais(opposite.psychologist_keeps) %>.</p>
+    <% else %>
+      <p>Repassando por fora, o paciente pagaria <%= reais(opposite.patient_pays) %> e você ficaria com <%= reais(opposite.psychologist_keeps) %>.</p>
+    <% end %>
+  </section>
+
+  <section class="callout" aria-labelledby="nano">
+    <h2 id="nano">Nanoempreendedor</h2>
+    <% limit = reais(@simulation.tax_premise.nano_annual_limit) %>
+    <% if @simulation.nano_status == "within" %>
+      <p>O faturamento anual estimado é <%= reais(@simulation.annual_revenue) %>, dentro do teto de <%= limit %> citado na cartilha. Isso não é uma isenção automática: psicólogo não pode ser MEI e ainda se discute se a faixa vale para a psicologia.</p>
+    <% elsif @simulation.nano_status == "above" %>
+      <p>O faturamento anual estimado é <%= reais(@simulation.annual_revenue) %>, acima de <%= limit %>. Pelo recorte da cartilha, a faixa do nanoempreendedor não cobriria este volume.</p>
+    <% else %>
+      <p>Ainda não dá para comparar com o teto de <%= limit %> por ano. Informe o faturamento mensal no próximo cálculo. Uma sessão isolada não define a faixa.</p>
+    <% end %>
+  </section>
+
+  <p class="actions">
+    <%= link_to "Calcular outro valor", root_path, class: "button primary" %>
+    <%= button_to "Apagar este cálculo", @simulation, method: :delete, class: "button ghost" %>
+  </p>
+</article>

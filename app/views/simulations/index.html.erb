@@ -1,0 +1,56 @@
+<% content_for(:title) { "Calcular CBS e IBS" } %>
+
+<section class="hero">
+  <p class="eyebrow">Psicologia no Anexo III da LC 214/2025</p>
+  <h1>Calcule o tributo da sessão com a redução de 60%</h1>
+  <p class="lede">A partir de 2027, CBS e IBS incidem sobre o atendimento da pessoa física. Serviços de psicologia pagam 40% da alíquota cheia. Escolha o valor, diga se o paciente paga o tributo por fora e veja o líquido na hora.</p>
+</section>
+
+<% if @premises.empty? %>
+  <p class="banner error" role="alert">Ainda não há regras cadastradas. Carregue as premissas de 2026 e 2027 com os seeds do banco.</p>
+<% else %>
+  <%= render "form", simulation: @simulation, premises: @premises %>
+
+  <section class="panel" aria-labelledby="exemplos-titulo">
+    <div class="panel-head">
+      <h2 id="exemplos-titulo">Exemplos da cartilha</h2>
+      <p>Um clique calcula com repasse ao paciente, na regra de 2027. São os mesmos valores usados para conferir a conta.</p>
+    </div>
+    <ul class="examples">
+      <% Simulation::EXAMPLES.each do |example| %>
+        <li>
+          <%= button_to example[:label], simulations_path, class: "button ghost", params: {
+                simulation: {
+                  amount: example[:amount],
+                  quantity: example[:quantity],
+                  period: example[:period],
+                  pass_through: true,
+                  tax_premise_id: TaxPremise.current.id
+                }
+              } %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+
+<section class="panel" aria-labelledby="historico-titulo">
+  <div class="panel-head">
+    <h2 id="historico-titulo">Cálculos salvos</h2>
+    <p>Cada simulação fica registrada para você comparar de novo, sem refazer a conta de cabeça.</p>
+  </div>
+  <% if @recent.empty? %>
+    <p class="empty">Nenhum cálculo salvo ainda.</p>
+  <% else %>
+    <ul class="history">
+      <% @recent.each do |item| %>
+        <li>
+          <%= link_to simulation_path(item) do %>
+            <span><%= reais(item.tax_total) %> de tributo</span>
+            <small>sobre <%= reais(item.base_amount) %> · <%= item.tax_premise.name %> · <%= l(item.created_at, format: :short) %></small>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

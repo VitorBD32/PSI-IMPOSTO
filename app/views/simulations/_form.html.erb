@@ -1,0 +1,82 @@
+<%= form_with model: simulation, class: "panel calculator" do |form| %>
+  <% if simulation.errors.any? %>
+    <div class="banner error" role="alert" tabindex="-1" id="erros">
+      <h2>Revise os campos antes de calcular</h2>
+      <ul>
+        <% simulation.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset>
+    <legend>Qual regra usar</legend>
+    <div class="field">
+      <%= form.label :tax_premise_id, "Ano e tipo de cobrança" %>
+      <%= form.collection_select :tax_premise_id, premises, :id, :name %>
+      <p class="hint" id="regra-hint">2027 é a cobrança com redução de 60%. 2026 mostra alíquotas de teste, sem pagamento para quem está em dia.</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>O que este valor representa</legend>
+    <div class="choices">
+      <% Simulation::PERIODS.each do |value, label| %>
+        <label class="choice">
+          <%= form.radio_button :period, value %>
+          <span><%= label %></span>
+        </label>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= form.label :amount, "Valor a calcular" %>
+      <%= form.text_field :amount, inputmode: "decimal", autocomplete: "off", required: true, aria: { describedby: "valor-hint", invalid: simulation.errors[:amount].any? } %>
+      <p class="hint" id="valor-hint">Aceita 150, 150,00 ou 1.500,00. Na sessão, este é o preço de cada uma. No mês ou no ano, este é o total do período.</p>
+      <% if simulation.errors[:amount].any? %>
+        <p class="field-error"><%= simulation.errors[:amount].to_sentence %></p>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= form.label :quantity, "Quantidade de sessões" %>
+      <%= form.number_field :quantity, min: 1, step: 1 %>
+      <p class="hint">Só multiplica o valor quando a opção acima é uma sessão. Vinte sessões de R$ 150 formam um mês de R$ 3.000.</p>
+      <% if simulation.errors[:quantity].any? %>
+        <p class="field-error"><%= simulation.errors[:quantity].to_sentence %></p>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Quem fica com o tributo</legend>
+    <div class="choices">
+      <label class="choice">
+        <%= form.radio_button :pass_through, true %>
+        <span>
+          <strong>Repassar ao paciente</strong>
+          <small>O tributo é somado por fora. Uma sessão de R$ 150 passa a R$ 156,78.</small>
+        </span>
+      </label>
+      <label class="choice">
+        <%= form.radio_button :pass_through, false %>
+        <span>
+          <strong>Absorver no preço</strong>
+          <small>O paciente continua pagando o valor combinado. De R$ 150, você fica com R$ 143,51.</small>
+        </span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Faixa do nanoempreendedor, se quiser comparar</legend>
+    <div class="field">
+      <%= form.label :monthly_revenue, "Faturamento mensal estimado (opcional)" %>
+      <%= form.text_field :monthly_revenue, inputmode: "decimal", autocomplete: "off", aria: { describedby: "faturamento-hint" } %>
+      <p class="hint" id="faturamento-hint">A cartilha cita até R$ 40.500 por ano, cerca de R$ 3.375 por mês. Se você calcular uma sessão só, preencha este campo para a comparação. Psicólogo não pode ser MEI, e a aplicação dessa faixa à psicologia ainda é discutida.</p>
+    </div>
+  </fieldset>
+
+  <%= form.submit "Calcular tributos", class: "button primary" %>
+<% end %>

@@ -1,0 +1,51 @@
+<% content_for(:title) { "Premissas do cálculo" } %>
+
+<section class="hero">
+  <p class="eyebrow">O que a conta faz e o que ela não faz</p>
+  <h1>CNPJ técnico não é abrir empresa</h1>
+  <p class="lede">A inscrição prevista para 2027 identifica a pessoa física nos tributos sobre o consumo. O CPF continua valendo no imposto de renda, no INSS e no CRP. Não cria clínica e não coloca o psicólogo no Simples Nacional.</p>
+</section>
+
+<div class="cards">
+  <article>
+    <h2>Quem entra na regra</h2>
+    <p>Quem atende pacientes no CPF, com frequência, tem o perfil de contribuinte da CBS e do IBS. Quem trabalha só com carteira assinada ou em cargo público não muda por isso.</p>
+  </article>
+  <article>
+    <h2>Por que a alíquota é menor</h2>
+    <p>Psicologia está na lista de serviços de saúde. A redução é de 60%, então a conta usa 40% da alíquota cheia. Em 2027 isso dá 4,48% de CBS e 0,04% de IBS, no total 4,52%.</p>
+  </article>
+  <article>
+    <h2>Por fora e por dentro</h2>
+    <p>Por fora, o tributo é somado ao preço e o paciente paga mais. Por dentro, o preço combinado já inclui o tributo e o líquido do psicólogo diminui. Os dois caminhos estão na calculadora.</p>
+  </article>
+</div>
+
+<section class="panel">
+  <h2>Regras carregadas no banco</h2>
+  <% if @premises.empty? %>
+    <p class="empty">Nenhuma premissa cadastrada.</p>
+  <% else %>
+    <% @premises.each do |premise| %>
+      <article class="premise">
+        <h3><%= premise.name %></h3>
+        <p><%= premise.summary %></p>
+        <dl>
+          <div>
+            <dt>CBS usada na conta</dt>
+            <dd><%= percentual(premise.effective_cbs_rate) %></dd>
+          </div>
+          <div>
+            <dt>IBS usado na conta</dt>
+            <dd><%= percentual(premise.effective_ibs_rate) %></dd>
+          </div>
+          <div>
+            <dt>Teto anual citado</dt>
+            <dd><%= reais(premise.nano_annual_limit) %></dd>
+          </div>
+        </dl>
+        <p class="hint"><%= premise.legal_basis %></p>
+      </article>
+    <% end %>
+  <% end %>
+</section>

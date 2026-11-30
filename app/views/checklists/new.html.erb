@@ -1,0 +1,38 @@
+<% content_for(:title) { "Checklist para 2027" } %>
+
+<section class="hero">
+  <p class="eyebrow">Antes da regra nova</p>
+  <h1>Coloque a rotina em ordem</h1>
+  <p class="lede">A cartilha trata cada “não” como um ponto para acertar agora. Imposto de renda, carnê-leão, ISS e INSS não mudam por causa da CBS e do IBS, mas a casa fiscal precisa estar em dia.</p>
+</section>
+
+<%= form_with model: @checklist, class: "panel" do |form| %>
+  <% if @checklist.errors.any? %>
+    <div class="banner error" role="alert">
+      <h2>Responda sim ou não em cada item</h2>
+      <ul>
+        <% @checklist.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% Checklist::QUESTIONS.each do |attribute, label| %>
+    <fieldset>
+      <legend><%= label %></legend>
+      <div class="choices compact">
+        <label class="choice">
+          <%= form.radio_button attribute, true, required: true %>
+          <span>Sim</span>
+        </label>
+        <label class="choice">
+          <%= form.radio_button attribute, false %>
+          <span>Não</span>
+        </label>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <%= form.submit "Ver o que falta", class: "button primary" %>
+<% end %>
