@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title><%= content_for(:title) || "CBS e IBS para psicólogos" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Calcule CBS e IBS do atendimento psicológico com a redução de 60% prevista para os serviços de saúde.">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+      <div class="wrap header-bar">
+        <a class="brand" href="<%= root_path %>">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <strong>Sessão e tributo</strong>
+            <small>CBS e IBS do psicólogo autônomo</small>
+          </span>
+        </a>
+        <nav aria-label="Seções">
+          <%= nav_link "Calcular", root_path %>
+          <%= nav_link "Checklist", new_checklist_path %>
+          <%= nav_link "Premissas", premises_path %>
+          <%= nav_link "Cronograma", timeline_path %>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="wrap">
+      <% if notice.present? %>
+        <p class="banner status" role="status"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="banner error" role="alert"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Conta educativa para a pessoa física que atende no CPF. Não cria empresa, não é MEI e não entra no Simples Nacional. Imposto de Renda, carnê-leão e INSS continuam como estão e não entram neste cálculo.</p>
+        <p>Premissas de 2027 conferidas até 12/11/2026: CBS de referência 11,3% menos 0,1 ponto, vezes 40%; IBS de teste 0,1% vezes 40%; sem créditos de despesa. A regulamentação ainda pode mudar os percentuais.</p>
+      </div>
+    </footer>
+  </body>
+</html>

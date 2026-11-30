@@ -1,0 +1,25 @@
+regular_2027:
+  year: 2027
+  name: "2027 — cobrança no regime regular"
+  cbs_gross: "0.112"
+  ibs_gross: "0.001"
+  reduction_factor: "0.4"
+  applies_reduction: true
+  informative_only: false
+  nano_annual_limit: "40500.00"
+  summary: "Regime regular com redução de 60% para psicologia."
+  legal_basis: "LC 214/2025, Anexo III."
+  featured: true
+
+informative_2026:
+  year: 2026
+  name: "2026 — alíquotas só informativas"
+  cbs_gross: "0.009"
+  ibs_gross: "0.001"
+  reduction_factor: "1.0"
+  applies_reduction: false
+  informative_only: true
+  nano_annual_limit: "40500.00"
+  summary: "Alíquotas de teste, sem pagamento para quem cumpre as obrigações."
+  legal_basis: "Cronograma da cartilha até 12/11/2026."
+  featured: false

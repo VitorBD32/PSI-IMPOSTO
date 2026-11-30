@@ -1,0 +1,22 @@
+pt-BR:
+  time:
+    formats:
+      short: "%d/%m/%Y %H:%M"
+  date:
+    formats:
+      short: "%d/%m/%Y"
+  activerecord:
+    attributes:
+      simulation:
+        amount: "Valor"
+        quantity: "Quantidade"
+        period: "Período"
+        pass_through: "Forma de cobrança"
+        monthly_revenue: "Faturamento mensal"
+        tax_premise: "Regra"
+      checklist:
+        receita_saude: "Receita Saúde"
+        carne_leao: "Carnê-leão"
+        income_tax_filed: "Declaração de imposto de renda"
+        iss_current: "ISS"
+        inss_individual: "INSS"

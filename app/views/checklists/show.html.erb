@@ -1,0 +1,41 @@
+<% content_for(:title) { "Resultado do checklist" } %>
+
+<article class="result">
+  <p class="eyebrow">Rotina da pessoa física</p>
+  <h1><%= @checklist.ready? ? "Nada pendente nestes cinco itens" : "#{@checklist.pending_questions.size} #{@checklist.pending_questions.size == 1 ? "ponto" : "pontos"} para acertar" %></h1>
+
+  <% if @checklist.ready? %>
+    <p class="lede">Pelos itens da cartilha, esta rotina está em dia. Guarde os comprovantes de recibo, carnê-leão, declaração, ISS e INSS.</p>
+  <% else %>
+    <p class="lede">Regularizar por conta própria, antes de uma fiscalização, costuma custar menos. Quem se antecipa evita a multa de ofício, em geral mais pesada que a multa de mora. Isso é uma orientação geral, não um parecer do seu caso.</p>
+    <ul class="pending">
+      <% @checklist.pending_questions.each_value do |label| %>
+        <li><%= label %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <h2>Como você respondeu</h2>
+  <table>
+    <caption>Respostas deste checklist</caption>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col">Resposta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% Checklist::QUESTIONS.each do |attribute, label| %>
+        <tr>
+          <th scope="row"><%= label %></th>
+          <td><%= @checklist.public_send(attribute) ? "Sim" : "Não" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p class="actions">
+    <%= link_to "Responder de novo", new_checklist_path, class: "button primary" %>
+    <%= link_to "Ir para o cálculo", root_path, class: "button ghost" %>
+  </p>
+</article>
