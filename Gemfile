@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.0.5", ">= 8.0.5.1"
+gem "rails", "~> 8.1.4"
 # Rails 8.0 ainda envia quirks_mode, opção removida no json 3.2.
 gem "json", "~> 2.15"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
