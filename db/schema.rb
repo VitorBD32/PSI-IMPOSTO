@@ -11,6 +11,9 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.0].define(version: 2026_11_30_180000) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "checklists", id: { type: :string, limit: 36 }, force: :cascade do |t|
     t.boolean "receita_saude", null: false
     t.boolean "carne_leao", null: false
