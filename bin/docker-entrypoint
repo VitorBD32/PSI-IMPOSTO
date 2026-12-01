@@ -3,12 +3,31 @@ set -eu
 
 mkdir -p tmp/pids
 
-if [ -z "${SECRET_KEY_BASE:-}" ]; then
-  SECRET_KEY_BASE="$(bundle exec rails secret)"
-  export SECRET_KEY_BASE
+if [ -z "${DATABASE_URL:-}" ] && [ -n "${POSTGRES_URL:-}" ]; then
+  export DATABASE_URL="$POSTGRES_URL"
 fi
 
-bundle exec rails db:prepare
+if [ -n "${DATABASE_URL:-}" ]; then
+  case "$DATABASE_URL" in
+    postgres://*|postgresql://*) ;;
+    *)
+      echo "ERRO: DATABASE_URL/POSTGRES_URL deve apontar para PostgreSQL (nunca SQLite)." >&2
+      exit 1
+      ;;
+  esac
+elif [ -n "${PGHOST:-}" ]; then
+  export PGDATABASE="${PGDATABASE:-psi_imposto}"
+else
+  echo "ERRO: defina DATABASE_URL (ou POSTGRES_URL, ou PGHOST) apontando para o PostgreSQL (banco psi_imposto) em produção." >&2
+  exit 1
+fi
+
+if [ -z "${SECRET_KEY_BASE:-}" ] || [ "$SECRET_KEY_BASE" = "assets" ]; then
+  echo "ERRO: defina SECRET_KEY_BASE em produção para manter as sessões válidas entre reinícios." >&2
+  exit 1
+fi
+
+bundle exec rails db:migrate
 bundle exec rails db:seed
 
 exec bundle exec rails server -b 0.0.0.0 -p "${PORT:-80}"

@@ -31,7 +31,7 @@ Abra http://localhost:3000
 
 A Vercel só entrega a aplicação se existir um `Dockerfile.vercel` na raiz. Sem ele, o deploy publica a pasta `public` e a página inicial responde 404.
 
-Para guardar os cálculos entre reinícios, defina `DATABASE_URL` com um PostgreSQL e `SECRET_KEY_BASE` nas variáveis do projeto. Sem `DATABASE_URL`, o container sobe com um SQLite temporário.
+Para garantir a persistência dos usuários, cálculos e sessões entre reinícios e redeploys, defina `DATABASE_URL` (ou `POSTGRES_URL`) com um PostgreSQL persistente e `SECRET_KEY_BASE` nas variáveis do projeto. Em produção, a aplicação não faz fallback para SQLite temporário e falha no boot se essas variáveis não estiverem configuradas.
 
 ## Testes
 

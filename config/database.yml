@@ -4,10 +4,8 @@
 #   gem install pg
 # On macOS with Homebrew:
 #   gem install pg -- --with-pg-config=/usr/local/bin/pg_config
-# On Windows:
-#   gem install pg
-#       Choose the win32 build.
-#       Install PostgreSQL and put its /bin directory on your path.
+# On Linux (Debian/Ubuntu):
+#   sudo apt install libpq-dev
 #
 # Configure Using Gemfile
 # gem "pg"
@@ -16,10 +14,18 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  username: <%= ENV.fetch("PGUSER", "calculadora") %>
-  host: <%= ENV.fetch("PGHOST", "localhost") %>
-  port: <%= ENV.fetch("PGPORT", 5433) %>
-
+  <% if ENV["PGHOST"].present? %>
+  host: <%= ENV["PGHOST"] %>
+  <% end %>
+  <% if ENV["PGPORT"].present? %>
+  port: <%= ENV["PGPORT"] %>
+  <% end %>
+  <% if ENV["PGUSER"].present? %>
+  username: <%= ENV["PGUSER"] %>
+  <% end %>
+  <% if ENV["PGPASSWORD"].present? %>
+  password: <%= ENV["PGPASSWORD"] %>
+  <% end %>
 
 development:
   <<: *default
@@ -29,14 +35,13 @@ development:
   # To create additional roles in PostgreSQL see `$ createuser --help`.
   # When left blank, PostgreSQL will use the default role. This is
   # the same name as the operating system user running Rails.
-  #username: calculadora_tributos_psicologos
+  #username: psi_imposto
 
   # The password associated with the PostgreSQL role (username).
   #password:
 
-  # Connect on a TCP socket. Omitted by default since the client uses a
-  # domain socket that doesn't need configuration. Windows does not have
-  # domain sockets, so uncomment these lines.
+  # Connect on a TCP socket. Omitted by default on Linux since the client uses
+  # a Unix domain socket that doesn't need configuration.
   #host: localhost
 
   # The TCP port the server listens on. Defaults to 5432.
@@ -79,14 +84,12 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
-# Com DATABASE_URL, a produção usa PostgreSQL.
-# Sem essa variável, o container da Vercel sobe com SQLite em disco temporário
-# para a calculadora responder em vez de falhar na conexão.
+# Em produção, grava exclusivamente no PostgreSQL (banco padrão: psi_imposto).
+# Quando DATABASE_URL ou POSTGRES_URL está definida, usa a URL do PostgreSQL.
+# SQLite não é suportado.
 production:
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  <% if ENV["DATABASE_URL"].present? %>
-  url: <%= ENV["DATABASE_URL"] %>
-  <% else %>
-  adapter: sqlite3
-  database: /tmp/calculadora_production.sqlite3
+  <<: *default
+  database: <%= ENV.fetch("PGDATABASE", "psi_imposto") %>
+  <% if (database_url = ENV["DATABASE_URL"].presence || ENV["POSTGRES_URL"].presence) %>
+  url: <%= database_url.to_json %>
   <% end %>
