@@ -25,6 +25,16 @@ if Rails.env.production?
       if db_config.database.blank?
         raise "Configuração inválida em produção: nenhum banco PostgreSQL configurado (esperado psi_imposto)."
       end
+
+      if defined?(Rails::Server)
+        migration_context = ActiveRecord::Base.connection_pool.migration_context
+        if migration_context.needs_migration?
+          migration_context.migrate
+          Rails.application.load_seed
+        elsif !TaxPremise.exists?
+          Rails.application.load_seed
+        end
+      end
     end
   end
 end

@@ -27,7 +27,4 @@ if [ -z "${SECRET_KEY_BASE:-}" ] || [ "$SECRET_KEY_BASE" = "assets" ]; then
   exit 1
 fi
 
-bundle exec rails db:migrate
-bundle exec rails db:seed
-
 exec bundle exec rails server -b 0.0.0.0 -p "${PORT:-80}"
