@@ -1,3 +1,5 @@
+UUID_V7_REGEX = /[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i
+
 Rails.application.routes.draw do
   root "simulations#index"
 
@@ -16,12 +18,14 @@ Rails.application.routes.draw do
   get "privacidade", to: "privacy#show", as: :privacy
   get "conta", to: "accounts#show", as: :account
   patch "conta/senha", to: "accounts#update_password", as: :account_password
+  delete "conta/senha", to: "accounts#destroy_password"
+  delete "conta/google", to: "accounts#unlink_google", as: :account_google
   get "conta/dados", to: "accounts#export", as: :account_export
   delete "conta", to: "accounts#destroy"
 
-  resources :feedbacks, only: :create
-  resources :simulations, only: %i[ index create show destroy ]
-  resources :checklists, only: %i[ new create show ]
+  resources :feedbacks, only: %i[ index create ]
+  resources :simulations, only: %i[ index create show destroy ], constraints: { id: UUID_V7_REGEX }
+  resources :checklists, only: %i[ new create show ], constraints: { id: UUID_V7_REGEX }
   get "premissas", to: "pages#premises", as: :premises
   get "cronograma", to: "pages#timeline", as: :timeline
 

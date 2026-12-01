@@ -77,4 +77,25 @@ class FeedbackSecurityTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_match "Muitos comentários", response.body
   end
+
+  test "usuario comum nao acessa listagem de feedbacks" do
+    sign_in users(:ana)
+
+    get feedbacks_path
+    assert_redirected_to root_path
+    follow_redirect!
+    assert_match "Acesso restrito ao administrador", response.body
+  end
+
+  test "administrador vitordebrito23@gmail.com visualiza feedbacks de todos os usuarios" do
+    users(:ana).feedbacks.create!(message: "Sugestao da Ana para comparacao")
+    users(:bia).feedbacks.create!(message: "Sugestao da Bia sobre relatorio")
+
+    sign_in users(:admin)
+    get feedbacks_path
+    assert_response :success
+    assert_match "Sugestao da Ana para comparacao", response.body
+    assert_match "Sugestao da Bia sobre relatorio", response.body
+    assert_match "vitordebrito23@gmail.com", response.body
+  end
 end

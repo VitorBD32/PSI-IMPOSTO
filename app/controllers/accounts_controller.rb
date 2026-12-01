@@ -1,5 +1,5 @@
 class AccountsController < ApplicationController
-  rate_limit to: 8, within: 3.minutes, only: %i[update_password destroy], by: -> { request.remote_ip },
+  rate_limit to: 8, within: 3.minutes, only: %i[update_password destroy_password unlink_google destroy], by: -> { request.remote_ip },
     store: RATE_LIMIT_STORE,
     with: -> { redirect_to account_path, alert: "Muitas tentativas. Espere alguns minutos e tente de novo." }
 
@@ -7,14 +7,11 @@ class AccountsController < ApplicationController
   end
 
   def update_password
-    unless current_user.provider == "password"
-      redirect_to account_path, alert: "Esta conta entra com o Google e não tem senha local."
-      return
-    end
-
-    unless User.authenticate_by_password(current_user.email, params[:current_password])
-      redirect_to account_path, alert: "A senha atual não confere."
-      return
+    if current_user.password_configured?
+      unless User.authenticate_by_password(current_user.email, params[:current_password])
+        redirect_to account_path, alert: "A senha atual não confere."
+        return
+      end
     end
 
     if params[:password].blank?
@@ -24,9 +21,25 @@ class AccountsController < ApplicationController
 
     if current_user.update(password: params[:password], password_confirmation: params[:password_confirmation])
       current_user.rotate_session_token!
-      redirect_to begin_session(current_user), notice: "Senha alterada. As outras sessões foram encerradas."
+      redirect_to begin_session(current_user), notice: "Senha exclusiva do PSI Tributos salva. As outras sessões foram encerradas."
     else
       redirect_to account_path, alert: current_user.errors.full_messages.to_sentence
+    end
+  end
+
+  def destroy_password
+    if current_user.disable_local_password!
+      redirect_to begin_session(current_user), notice: "Senha local removida. Agora esta conta entra somente com o Google."
+    else
+      redirect_to account_path, alert: "Vincule sua conta ao Google antes de remover a senha local."
+    end
+  end
+
+  def unlink_google
+    if current_user.unlink_google!
+      redirect_to begin_session(current_user), notice: "Conta Google desvinculada. Agora você entra com e-mail e senha do PSI Tributos."
+    else
+      redirect_to account_path, alert: "Defina uma senha local antes de desvincular sua conta Google."
     end
   end
 

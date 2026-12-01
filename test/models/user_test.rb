@@ -49,4 +49,26 @@ class UserTest < ActiveSupport::TestCase
     assert_not data.key?(:session_token)
     assert_not data.key?(:google_uid)
   end
+
+  test "gera chave primaria uuid v7 e identifica administrador" do
+    user = User.create!(
+      name: "Teste UUID",
+      email: "uuid@example.com",
+      password: "senha-segura-12",
+      password_confirmation: "senha-segura-12",
+      provider: "password",
+      consent_at: Time.current,
+      consent_version: User::CONSENT_VERSION,
+      adult: "1"
+    )
+
+    assert_match(/\A[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/i, user.id)
+    assert_not user.admin?
+    assert users(:admin).admin?
+  end
+
+  test "nao permite remover unico metodo de autenticacao" do
+    assert_not users(:ana).disable_local_password!
+    assert_not users(:ana).unlink_google!
+  end
 end

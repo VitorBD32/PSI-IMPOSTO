@@ -110,7 +110,7 @@ class SecurityPenetrationTest < ActionDispatch::IntegrationTest
     post login_path, params: { email: users(:ana).email, password: "senha-muito-especifica" }
     follow_redirect!
 
-    assert_match "E-mail ou senha não conferem.", response.body
+    assert_match "E-mail ou senha do PSI Tributos não conferem", response.body
     assert_no_match "senha-muito-especifica", response.body
   end
 
@@ -226,14 +226,82 @@ class SecurityPenetrationTest < ActionDispatch::IntegrationTest
     assert_nil User.find_by(email: "novo@example.com")
   end
 
-  test "google nao assume conta que ja tem senha" do
+  test "google vincula conta sem senha verificada removendo senha antiga (anti-hijacking)" do
+    previous_token = users(:ana).session_token
     mock_google(uid: "google-uid-3", email: users(:ana).email, verified: true, token: "segredo")
 
     post "/auth/google_oauth2"
     follow_redirect!
-    assert_redirected_to login_path
-    assert_nil users(:ana).reload.google_uid
-    assert_equal "password", users(:ana).provider
+    assert_redirected_to root_path
+
+    ana = users(:ana).reload
+    assert_equal "google-uid-3", ana.google_uid
+    assert_equal "google", ana.provider
+    assert_nil ana.password_digest
+    assert_not_equal previous_token, ana.session_token
+    assert_nil User.authenticate_by_password(ana.email, "senha-segura-12")
+  end
+
+  test "usuario logado vincula google mantendo senha local (login hibrido)" do
+    sign_in users(:ana)
+    previous_token = users(:ana).session_token
+    mock_google(uid: "google-uid-hybrid", email: users(:ana).email, verified: true, token: "segredo")
+
+    post "/auth/google_oauth2"
+    follow_redirect!
+    assert_redirected_to root_path
+
+    ana = users(:ana).reload
+    assert_equal "google-uid-hybrid", ana.google_uid
+    assert ana.password_configured?
+    assert_not_equal previous_token, ana.session_token
+    assert_equal ana, User.authenticate_by_password(ana.email, "senha-segura-12")
+  end
+
+  test "conta google pode criar senha local e depois desativar senha ou desvincular google" do
+    mock_google(uid: "google-uid-local", email: "hibrida@example.com", verified: true, token: "segredo")
+    post "/auth/google_oauth2"
+    follow_redirect!
+    post google_signup_path, params: { user: { accepted_privacy: "1", adult: "1" } }
+
+    user = User.find_by!(email: "hibrida@example.com")
+    assert user.google_linked?
+    assert_not user.password_configured?
+
+    patch account_password_path, params: {
+      password: "nova-senha-segura-12",
+      password_confirmation: "nova-senha-segura-12"
+    }
+    assert_redirected_to root_path
+    assert user.reload.password_configured?
+    assert_equal user, User.authenticate_by_password(user.email, "nova-senha-segura-12")
+
+    delete account_google_path
+    assert_redirected_to root_path
+    assert_not user.reload.google_linked?
+    assert user.password_configured?
+  end
+
+  test "rotas bloqueiam ids numericos sequenciais e exigem uuid v7" do
+    sign_in
+    simulation = Simulation.create!(
+      user: users(:ana),
+      tax_premise: tax_premises(:regular_2027),
+      amount: "150",
+      period: "session",
+      pass_through: true
+    )
+
+    assert_match(/\A[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/i, simulation.id)
+
+    get "/simulations/1"
+    assert_response :not_found
+
+    get "/checklists/1"
+    assert_response :not_found
+
+    get simulation_path(simulation)
+    assert_response :success
   end
 
   test "mensagem de falha do google nao entra na pagina" do

@@ -1,4 +1,5 @@
 ana:
+  id: 01937b00-0000-7000-8000-000000000001
   name: Ana Lima
   email: ana@example.com
   provider: password
@@ -8,10 +9,21 @@ ana:
   consent_version: "2026-11-30"
 
 bia:
+  id: 01937b00-0000-7000-8000-000000000002
   name: Bia Souza
   email: bia@example.com
   provider: password
   password_digest: <%= BCrypt::Password.create("senha-segura-12", cost: 4) %>
   session_token: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  consent_at: 2026-11-30 12:00:00
+  consent_version: "2026-11-30"
+
+admin:
+  id: 01937b00-0000-7000-8000-000000000003
+  name: Vitor Brito
+  email: vitordebrito23@gmail.com
+  provider: password
+  password_digest: <%= BCrypt::Password.create("senha-segura-12", cost: 4) %>
+  session_token: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
   consent_at: 2026-11-30 12:00:00
   consent_version: "2026-11-30"

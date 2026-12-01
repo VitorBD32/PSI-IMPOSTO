@@ -6,8 +6,12 @@
   <p class="lede"><%= current_user.email %></p>
   <dl>
     <div>
-      <dt>Entrada</dt>
-      <dd><%= current_user.provider == "google" ? "Google" : "E-mail e senha" %></dd>
+      <dt>Login com Google</dt>
+      <dd><%= current_user.google_linked? ? "Vinculado" : "Não vinculado" %></dd>
+    </div>
+    <div>
+      <dt>Senha exclusiva do PSI Tributos</dt>
+      <dd><%= current_user.password_configured? ? "Ativa" : "Não configurada (acesso somente via Google)" %></dd>
     </div>
     <div>
       <dt>Consentimento</dt>
@@ -15,32 +19,45 @@
     </div>
   </dl>
   <p class="hint">A política aceita é a versão <%= current_user.consent_version %>. <%= link_to "Ler a política", privacy_path %>.</p>
+
+  <% if !current_user.google_linked? && ENV["GOOGLE_CLIENT_ID"].present? && ENV["GOOGLE_CLIENT_SECRET"].present? %>
+    <%= button_to "Vincular minha conta ao Google", "/auth/google_oauth2", class: "button ghost", form_class: "google-form" %>
+  <% elsif current_user.google_linked? && current_user.password_configured? %>
+    <%= button_to "Desvincular conta Google", account_google_path, method: :delete, class: "button ghost", form_class: "google-form" %>
+  <% end %>
+
   <p><%= link_to "Baixar meus dados", account_export_path, class: "button ghost" %></p>
 </section>
 
-<% if current_user.provider == "password" %>
-  <section class="panel auth-card">
-    <h2>Trocar a senha</h2>
-    <p>Ao salvar, as outras sessões desta conta deixam de valer.</p>
-    <%= form_with url: account_password_path, method: :patch do |form| %>
+<section class="panel auth-card">
+  <h2><%= current_user.password_configured? ? "Trocar a senha do PSI Tributos" : "Criar senha exclusiva do PSI Tributos" %></h2>
+  <p>Esta senha é independente da senha do Google. Ao salvar, as outras sessões desta conta deixam de valer.</p>
+  <%= form_with url: account_password_path, method: :patch do |form| %>
+    <% if current_user.password_configured? %>
       <div class="field">
         <%= form.label :current_password, "Senha atual" %>
         <%= form.password_field :current_password, required: true, autocomplete: "current-password", maxlength: 72 %>
       </div>
-      <div class="field">
-        <%= form.label :password, "Nova senha" %>
-        <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %>
-      </div>
-      <div class="field">
-        <%= form.label :password_confirmation, "Confirme a nova senha" %>
-        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72 %>
-      </div>
-      <div class="actions">
-        <%= form.submit "Salvar nova senha" %>
-      </div>
     <% end %>
-  </section>
-<% end %>
+    <div class="field">
+      <%= form.label :password, "Nova senha" %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %>
+    </div>
+    <div class="field">
+      <%= form.label :password_confirmation, "Confirme a nova senha" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72 %>
+    </div>
+    <div class="actions">
+      <%= form.submit current_user.password_configured? ? "Salvar nova senha" : "Criar senha local" %>
+    </div>
+  <% end %>
+
+  <% if current_user.google_linked? && current_user.password_configured? %>
+    <hr>
+    <p class="hint">Prefere depender apenas da segurança (2FA) da sua conta Google?</p>
+    <%= button_to "Desativar senha local (usar apenas Google)", account_password_path, method: :delete, class: "button ghost" %>
+  <% end %>
+</section>
 
 <section class="panel auth-card danger-zone">
   <h2>Apagar a conta</h2>

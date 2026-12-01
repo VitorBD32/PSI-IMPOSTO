@@ -10,11 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_30_160000) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
-
-  create_table "checklists", force: :cascade do |t|
+ActiveRecord::Schema[8.0].define(version: 2026_11_30_180000) do
+  create_table "checklists", id: { type: :string, limit: 36 }, force: :cascade do |t|
     t.boolean "receita_saude", null: false
     t.boolean "carne_leao", null: false
     t.boolean "income_tax_filed", null: false
@@ -22,20 +19,20 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_160000) do
     t.boolean "inss_individual", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id"
+    t.string "user_id", limit: 36
     t.index ["user_id"], name: "index_checklists_on_user_id"
   end
 
-  create_table "feedbacks", force: :cascade do |t|
-    t.bigint "user_id", null: false
+  create_table "feedbacks", id: { type: :string, limit: 36 }, force: :cascade do |t|
+    t.string "user_id", limit: 36, null: false
     t.text "message", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_feedbacks_on_user_id"
   end
 
-  create_table "simulations", force: :cascade do |t|
-    t.bigint "tax_premise_id", null: false
+  create_table "simulations", id: { type: :string, limit: 36 }, force: :cascade do |t|
+    t.string "tax_premise_id", limit: 36, null: false
     t.decimal "amount", precision: 12, scale: 2, null: false
     t.integer "quantity", default: 1, null: false
     t.string "period", null: false
@@ -55,12 +52,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_160000) do
     t.string "nano_status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id"
+    t.string "user_id", limit: 36
     t.index ["tax_premise_id"], name: "index_simulations_on_tax_premise_id"
     t.index ["user_id"], name: "index_simulations_on_user_id"
   end
 
-  create_table "tax_premises", force: :cascade do |t|
+  create_table "tax_premises", id: { type: :string, limit: 36 }, force: :cascade do |t|
     t.integer "year", null: false
     t.string "name", null: false
     t.decimal "cbs_gross", precision: 8, scale: 6, null: false
@@ -77,7 +74,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_160000) do
     t.index ["year"], name: "index_tax_premises_on_year", unique: true
   end
 
-  create_table "users", force: :cascade do |t|
+  create_table "users", id: { type: :string, limit: 36 }, force: :cascade do |t|
     t.string "name", null: false
     t.string "email", null: false
     t.string "password_digest"

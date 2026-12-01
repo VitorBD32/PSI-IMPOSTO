@@ -589,6 +589,13 @@ body.entry-page nav a[aria-current="page"] {
 }
 .feedback-list p { margin: 0; }
 .feedback-list small { color: var(--muted); }
+.feedback-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
 
 .honeypot {
   position: absolute;

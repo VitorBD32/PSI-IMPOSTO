@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   CONSENT_VERSION = "2026-11-30"
   PROVIDERS = %w[password google].freeze
+  ADMIN_EMAIL = "vitordebrito23@gmail.com".freeze
 
   # Comparação de custo igual quando o e-mail não existe, para não revelar contas pelo tempo de resposta.
   DUMMY_PASSWORD_DIGEST = BCrypt::Password.create(SecureRandom.hex(32)).to_s
@@ -22,7 +23,8 @@ class User < ApplicationRecord
     uniqueness: { case_sensitive: false, message: "já está cadastrado" },
     length: { maximum: 255 }
   validates :provider, inclusion: { in: PROVIDERS }
-  validates :google_uid, presence: true, uniqueness: true, if: -> { provider == "google" }
+  validates :google_uid, uniqueness: true, allow_nil: true
+  validates :google_uid, presence: true, if: -> { provider == "google" && password_digest.blank? }
   validates :session_token, presence: true
   validates :password,
     length: {
@@ -40,9 +42,43 @@ class User < ApplicationRecord
     user = find_by(email: email.to_s.strip.downcase)
     digest = user&.password_digest.presence || DUMMY_PASSWORD_DIGEST
     matches = BCrypt::Password.new(digest).is_password?(password.to_s)
-    user if matches && user&.provider == "password"
+    user if matches && user&.password_digest.present?
   rescue BCrypt::Errors::InvalidHash
     nil
+  end
+
+  def admin?
+    email == ADMIN_EMAIL
+  end
+
+  def google_linked?
+    google_uid.present?
+  end
+
+  def password_configured?
+    password_digest.present?
+  end
+
+  def link_google!(uid, verified_owner: false)
+    attrs = {
+      google_uid: uid,
+      provider: "google",
+      session_token: SecureRandom.hex(32)
+    }
+    attrs[:password_digest] = nil unless verified_owner
+    update!(attrs)
+  end
+
+  def disable_local_password!
+    return false unless google_linked? && password_configured?
+
+    update!(password_digest: nil, provider: "google", session_token: SecureRandom.hex(32))
+  end
+
+  def unlink_google!
+    return false unless google_linked? && password_configured?
+
+    update!(google_uid: nil, provider: "password", session_token: SecureRandom.hex(32))
   end
 
   def rotate_session_token!
@@ -54,6 +90,8 @@ class User < ApplicationRecord
       nome: name,
       email: email,
       provedor: provider,
+      google_vinculado: google_linked?,
+      senha_local_ativa: password_configured?,
       consentimento_em: consent_at&.iso8601,
       versao_da_politica: consent_version,
       simulacoes: simulations.order(:id).map { |simulation|
@@ -76,7 +114,7 @@ class User < ApplicationRecord
 
   private
     def password_required?
-      provider == "password" && (password_digest.blank? || !password.nil?)
+      (!google_linked? && password_digest.blank?) || !password.nil?
     end
 
     def normalize_identity

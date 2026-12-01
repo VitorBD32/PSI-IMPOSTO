@@ -31,6 +31,9 @@
           <%= nav_link "Premissas", premises_path %>
           <%= nav_link "Cronograma", timeline_path %>
           <% if current_user %>
+            <% if current_user.admin? %>
+              <%= nav_link "Feedbacks", feedbacks_path %>
+            <% end %>
             <%= nav_link "Conta", account_path %>
             <%= button_to "Sair", logout_path, method: :delete, class: "nav-button", form_class: "nav-form" %>
           <% else %>

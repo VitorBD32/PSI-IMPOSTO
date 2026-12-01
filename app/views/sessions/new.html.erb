@@ -34,11 +34,12 @@
     </div>
 
     <div class="field">
-      <%= form.label :password, "Senha" %>
+      <%= form.label :password, "Senha do PSI Tributos" %>
       <div class="password-row">
-        <%= form.password_field :password, id: "senha", required: true, autocomplete: "current-password", maxlength: 72, placeholder: "Senha" %>
+        <%= form.password_field :password, id: "senha", required: true, autocomplete: "current-password", maxlength: 72, placeholder: "Senha do PSI Tributos" %>
         <button type="button" class="show-password" data-toggle-password="senha" aria-pressed="false">Mostrar</button>
       </div>
+      <p class="hint">Independente da senha da sua conta Google.</p>
     </div>
 
     <%= form.submit "Entrar", class: "entry-submit" %>

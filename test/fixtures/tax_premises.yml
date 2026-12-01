@@ -1,4 +1,5 @@
 regular_2027:
+  id: 01937b00-0000-7000-8000-000000000101
   year: 2027
   name: "2027 — cobrança no regime regular"
   cbs_gross: "0.112"
@@ -12,6 +13,7 @@ regular_2027:
   featured: true
 
 informative_2026:
+  id: 01937b00-0000-7000-8000-000000000102
   year: 2026
   name: "2026 — alíquotas só informativas"
   cbs_gross: "0.009"

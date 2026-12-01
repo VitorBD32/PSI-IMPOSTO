@@ -1,0 +1,28 @@
+<% content_for(:title) { "Sugestões e Feedbacks" } %>
+
+<section class="panel">
+  <p class="eyebrow">Administração (<%= current_user.email %>)</p>
+  <h1>Sugestões de melhorias dos usuários</h1>
+  <p class="lede">Total de sugestões recebidas: <%= @feedbacks.size %></p>
+
+  <% if @feedbacks.any? %>
+    <ul class="feedback-list">
+      <% @feedbacks.each do |feedback| %>
+        <li class="feedback-item">
+          <header class="feedback-item-head">
+            <strong><%= feedback.user.name %></strong>
+            <small>(<%= feedback.user.email %>)</small>
+            <small>
+              <time datetime="<%= feedback.created_at.iso8601 %>">
+                <%= l(feedback.created_at, format: :short) %>
+              </time>
+            </small>
+          </header>
+          <p><%= feedback.message %></p>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty">Nenhuma sugestão enviada até o momento.</p>
+  <% end %>
+</section>
