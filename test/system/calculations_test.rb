@@ -6,7 +6,7 @@ class CalculationsTest < ApplicationSystemTestCase
     click_button "Sair" if page.has_button?("Sair", wait: 0)
     visit login_path
     fill_in "E-mail", with: users(:ana).email
-    fill_in "Senha", with: "senha-segura-12"
+    fill_in "Senha do PSI Tributos", with: "senha-segura-12"
     click_button "Entrar"
   end
 
