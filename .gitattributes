@@ -1,2 +1,4 @@
 Dockerfile.vercel text eol=lf
-bin/docker-entrypoint text eol=lf
+bin/* text eol=lf
+*.ps1 text eol=crlf
+
