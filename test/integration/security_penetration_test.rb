@@ -226,20 +226,20 @@ class SecurityPenetrationTest < ActionDispatch::IntegrationTest
     assert_nil User.find_by(email: "novo@example.com")
   end
 
-  test "google vincula conta sem senha verificada removendo senha antiga (anti-hijacking)" do
+  test "google nao vincula automaticamente conta existente sem usuario autenticado" do
     previous_token = users(:ana).session_token
     mock_google(uid: "google-uid-3", email: users(:ana).email, verified: true, token: "segredo")
 
     post "/auth/google_oauth2"
     follow_redirect!
-    assert_redirected_to root_path
+    assert_redirected_to login_path
 
     ana = users(:ana).reload
-    assert_equal "google-uid-3", ana.google_uid
-    assert_equal "google", ana.provider
-    assert_nil ana.password_digest
-    assert_not_equal previous_token, ana.session_token
-    assert_nil User.authenticate_by_password(ana.email, "senha-segura-12")
+    assert_nil ana.google_uid
+    assert_equal "password", ana.provider
+    assert ana.password_configured?
+    assert_equal previous_token, ana.session_token
+    assert_equal ana, User.authenticate_by_password(ana.email, "senha-segura-12")
   end
 
   test "usuario logado vincula google mantendo senha local (login hibrido)" do

@@ -71,4 +71,21 @@ class UserTest < ActiveSupport::TestCase
     assert_not users(:ana).disable_local_password!
     assert_not users(:ana).unlink_google!
   end
+
+  test "recusa senha multibyte que excede 72 bytes do bcrypt" do
+    multibyte_password = "é" * 40 # 40 caracteres, 80 bytes em UTF-8
+    user = User.new(
+      name: "Carla",
+      email: "multibyte@example.com",
+      password: multibyte_password,
+      password_confirmation: multibyte_password,
+      provider: "password",
+      consent_at: Time.current,
+      consent_version: User::CONSENT_VERSION,
+      adult: "1"
+    )
+
+    assert_not user.valid?
+    assert_includes user.errors[:password], "pode ter no máximo 72 bytes"
+  end
 end
