@@ -19,7 +19,7 @@ class Checklist < ApplicationRecord
     validates question, inclusion: { in: [ true, false ], message: "escolha sim ou não" }
   end
 
-  validates :place_code, inclusion: { in: Tax::Places.codes, message: "escolha o município" }
+  validate :known_place
   validates :amount, presence: { message: "informe o preço da sessão" }, numericality: { greater_than: 0, message: "precisa ser maior que zero" }
   validates :quantity, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 200, message: "informe as sessões do mês" }
   validates :iss_rate, presence: { message: "informe a alíquota entre 2% e 5%" }, if: :custom_place?
@@ -53,8 +53,12 @@ class Checklist < ApplicationRecord
   end
 
   private
+    def known_place
+      errors.add(:place_code, "escolha o município") if Tax::Places.find(place_code).nil?
+    end
+
     def custom_place?
-      place_code == "outro"
+      Tax::Places.find(place_code)&.iss_rate.nil?
     end
 
     def clear_catalog_iss_rate

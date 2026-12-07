@@ -30,3 +30,8 @@ premises = [
 premises.each do |attrs|
   TaxPremise.find_or_initialize_by(year: attrs[:year]).update!(attrs)
 end
+
+# Só premissas e municípios. Contas, simulações, checklists e comentários
+# ficam como estão para quem já se cadastrou continuar entrando.
+loaded = Tax::MunicipalityCatalog.load!
+puts "#{loaded} municípios carregados para a busca do ISS."

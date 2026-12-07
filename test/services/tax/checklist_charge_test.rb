@@ -67,6 +67,34 @@ class Tax::ChecklistChargeTest < ActiveSupport::TestCase
     assert_equal money("231.52"), line(charge, "carne_leao")
   end
 
+  test "municipio do interior usa a aliquota publicada no painel da nfse" do
+    charge = Tax::ChecklistCharge.call(checklist: checklist(
+      place_code: "3500105",
+      amount: "150",
+      quantity: 20,
+      iss_current: true,
+      inss_individual: false
+    ))
+
+    assert_equal money("90.00"), line(charge, "iss")
+    assert_equal money("3225.60"), charge.patient_pays
+    assert_match "Adamantina", charge.legal_basis
+  end
+
+  test "municipio sem aliquota publicada so entra quando a pessoa informa o percentual" do
+    charge = Tax::ChecklistCharge.call(checklist: checklist(
+      place_code: "3548500",
+      iss_rate: "0.04",
+      amount: "150",
+      quantity: 20,
+      iss_current: true,
+      inss_individual: false
+    ))
+
+    assert_equal money("120.00"), line(charge, "iss")
+    assert_match "Santos", charge.place_name
+  end
+
   test "outro municipio usa a aliquota informada entre 2 e 5" do
     charge = Tax::ChecklistCharge.call(checklist: checklist(
       place_code: "outro",

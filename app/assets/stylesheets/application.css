@@ -151,6 +151,56 @@ legend {
 
 .field { margin-top: 0.9rem; }
 
+.city-field { position: relative; }
+
+.city-results {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 5.4rem;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: white;
+  border: 1px solid #cfc5b2;
+  border-radius: 0.8rem;
+  box-shadow: var(--shadow);
+  max-height: 16rem;
+  overflow: auto;
+}
+
+.city-results[hidden] { display: none; }
+
+.city-results button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.city-results button:hover,
+.city-results button:focus { background: #efe8d8; }
+
+.city-results small { display: block; color: var(--muted); }
+
+.linkish {
+  margin-top: 0.55rem;
+  background: transparent;
+  color: var(--teal-dark);
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 label, legend { cursor: pointer; }
 
 input, select {

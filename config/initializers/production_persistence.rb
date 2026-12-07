@@ -28,12 +28,16 @@ if Rails.env.production?
 
       if defined?(Rails::Server)
         migration_context = ActiveRecord::Base.connection_pool.migration_context
+        accounts = Production::AccountGuard.snapshot
         if migration_context.needs_migration?
           migration_context.migrate
           Rails.application.load_seed
         elsif !TaxPremise.exists?
           Rails.application.load_seed
+        elsif Municipality.none?
+          Tax::MunicipalityCatalog.load!
         end
+        Production::AccountGuard.verify!(accounts)
       end
     end
   end

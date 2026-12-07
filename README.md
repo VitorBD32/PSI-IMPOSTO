@@ -31,7 +31,7 @@ Abra http://localhost:3000
 
 A Vercel só entrega a aplicação se existir um `Dockerfile.vercel` na raiz. Sem ele, o deploy publica a pasta `public` e a página inicial responde 404.
 
-Para garantir a persistência dos usuários, cálculos e sessões entre reinícios e redeploys, defina `DATABASE_URL` (ou `POSTGRES_URL`) com um PostgreSQL persistente e `SECRET_KEY_BASE` nas variáveis do projeto. Em produção, a aplicação não faz fallback para SQLite temporário e falha no boot se essas variáveis não estiverem configuradas.
+Para garantir a persistência dos usuários, cálculos e sessões entre reinícios e redeploys, defina `DATABASE_URL` (ou `POSTGRES_URL`) com um PostgreSQL persistente e mantenha o mesmo `SECRET_KEY_BASE`. Em produção, a aplicação não faz fallback para SQLite temporário e falha no boot se essas variáveis não estiverem configuradas. O boot só aplica migrações pendentes e recarrega premissas e municípios. Se uma migração apagasse conta, senha, vínculo do Google, simulação, checklist ou comentário, o processo recusa iniciar. Quem já se cadastrou entra com a mesma senha ou com o Google, sem novo cadastro.
 
 ## Testes
 

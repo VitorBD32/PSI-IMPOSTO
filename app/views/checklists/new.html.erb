@@ -1,6 +1,6 @@
 <% content_for(:title) { "Checklist para 2027" } %>
 <% content_for(:head) do %>
-  <script src="/checklist.js?v=2" defer></script>
+  <script src="/checklist.js?v=4" defer></script>
 <% end %>
 
 <section class="hero">
@@ -36,14 +36,19 @@
       </div>
     </fieldset>
 
+    <% place = Tax::Places.find(@checklist.place_code) %>
+    <% needs_rate = place.present? && place.iss_rate.nil? %>
     <fieldset>
       <legend>Onde você atende</legend>
-      <div class="field">
-        <%= form.label :place_code, "Município do consultório" %>
-        <%= form.select :place_code, Tax::Places.all.map { |place| [ place.label, place.code ] } + [ [ "Outro município", "outro" ] ], { include_blank: "Escolha o município" }, required: true, data: { place_select: true } %>
-        <p class="hint" data-place-basis>O ISS da psicologia incide sobre o preço do serviço. A alíquota muda conforme a lei de cada município.</p>
+      <div class="field city-field">
+        <%= form.label :place_code, "Município do consultório", for: "city_query" %>
+        <%= form.hidden_field :place_code, data: { city_code: true, needs_rate: needs_rate } %>
+        <input id="city_query" type="search" value="<%= place&.label %>" placeholder="Digite o nome da cidade" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="city-results" aria-expanded="false" data-city-query data-search-url="<%= municipalities_path %>">
+        <ul id="city-results" class="city-results" role="listbox" hidden></ul>
+        <button type="button" class="linkish" data-city-custom>Não acho minha cidade</button>
+        <p class="hint" data-place-basis>A busca usa o nome do município. Quando o painel da NFS-e publica o item 04.16.01, a alíquota entra sozinha. Se não houver publicação, informe um valor entre 2% e 5%.</p>
       </div>
-      <div class="field" data-custom-iss <%= "hidden" unless @checklist.place_code == "outro" %>>
+      <div class="field" data-custom-iss <%= "hidden" unless needs_rate %>>
         <%= form.label :iss_percent, "Alíquota do ISS no seu município (%)" %>
         <%= form.text_field :iss_percent, inputmode: "decimal", autocomplete: "off" %>
         <p class="hint">Entre 2 e 5, como a lei do município fixar para o item 4.16. Exemplo: 2 ou 3,5.</p>

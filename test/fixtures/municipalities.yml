@@ -1,0 +1,39 @@
+sao_paulo:
+  ibge_code: "3550308"
+  name: "São Paulo"
+  state: "SP"
+  search_name: "sao paulo"
+  iss_rate:
+  iss_effective_on:
+  created_at: 2026-12-07 12:00:00
+  updated_at: 2026-12-07 12:00:00
+
+santos:
+  ibge_code: "3548500"
+  name: "Santos"
+  state: "SP"
+  search_name: "santos"
+  iss_rate:
+  iss_effective_on:
+  created_at: 2026-12-07 12:00:00
+  updated_at: 2026-12-07 12:00:00
+
+adamantina:
+  ibge_code: "3500105"
+  name: "Adamantina"
+  state: "SP"
+  search_name: "adamantina"
+  iss_rate: 0.03
+  iss_effective_on: 2025-08-01
+  created_at: 2026-12-07 12:00:00
+  updated_at: 2026-12-07 12:00:00
+
+sao_paulo_do_potengi:
+  ibge_code: "2412609"
+  name: "São Paulo do Potengi"
+  state: "RN"
+  search_name: "sao paulo do potengi"
+  iss_rate: 0.05
+  iss_effective_on: 2026-01-01
+  created_at: 2026-12-07 12:00:00
+  updated_at: 2026-12-07 12:00:00

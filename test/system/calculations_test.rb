@@ -55,17 +55,19 @@ class CalculationsTest < ApplicationSystemTestCase
 
     fill_in "Preço de cada sessão", with: "150"
     fill_in "Sessões neste mês", with: "20"
-    select "São Paulo — SP", from: "Município do consultório"
+    fill_in "Município do consultório", with: "Sao Paulo"
+    assert_selector "[data-city-option]", text: "São Paulo — SP"
+    find("[data-city-option]", text: "São Paulo — SP").click
     choose "Não", name: "checklist[receita_saude]"
     choose "Sim", name: "checklist[carne_leao]"
     choose "Sim", name: "checklist[income_tax_filed]"
     choose "Sim", name: "checklist[iss_current]"
     choose "Não", name: "checklist[inss_individual]"
 
-    assert_text "3.195,60"
+    assert_selector "#cobranca", text: "3.195,60"
     click_button "Ver o que falta"
 
-    assert_text "2 pontos para acertar"
+    assert_selector "h1", text: "2 pontos para acertar"
     assert_text "Recibo de toda sessão no Receita Saúde?"
     assert_text "INSS como contribuinte individual?"
     assert_text "3.195,60"

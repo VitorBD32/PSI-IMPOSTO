@@ -107,13 +107,14 @@ module Tax
       def iss_parts(base, place)
         return [ money(0), "escolha o município", "Sem o município, o ISS fica de fora." ] unless place
 
-        if place.custom
+        if place.iss_rate.nil?
           rate = @checklist.iss_rate
+          city = place.custom ? "outro município" : place.city
           unless rate && rate.to_d.between?(BigDecimal("0.02"), BigDecimal("0.05"))
-            return [ money(0), "alíquota entre 2% e 5%", "Informe a alíquota da lei do seu município." ]
+            return [ money(0), "alíquota entre 2% e 5%", "Informe a alíquota da lei de #{city}." ]
           end
 
-          return [ money(base * rate.to_d), "#{percent(rate)} · outro município", Tax::Places::BASE_RULE ]
+          return [ money(base * rate.to_d), "#{percent(rate)} · #{city}", place.legal_basis ]
         end
 
         [ money(base * place.iss_rate), "#{percent(place.iss_rate)} · #{place.city}", place.legal_basis ]

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_07_113000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -38,10 +38,16 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_113000) do
     t.index ["user_id"], name: "index_feedbacks_on_user_id"
   end
 
-  create_table "rate_limit_entries", primary_key: "key", id: :string, force: :cascade do |t|
-    t.integer "count", default: 0, null: false
-    t.datetime "expires_at", null: false
-    t.index ["expires_at"], name: "index_rate_limit_entries_on_expires_at"
+  create_table "municipalities", primary_key: "ibge_code", id: :string, force: :cascade do |t|
+    t.string "name", null: false
+    t.string "state", limit: 2, null: false
+    t.string "search_name", null: false
+    t.decimal "iss_rate", precision: 8, scale: 6
+    t.date "iss_effective_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.virtual "search_vector", type: :tsvector, as: "to_tsvector('simple'::regconfig, (COALESCE(search_name, ''::character varying))::text)", stored: true
+    t.index ["search_vector"], name: "index_municipalities_on_search_vector", using: :gin
   end
 
   create_table "rate_limit_entries", primary_key: "key", id: :string, force: :cascade do |t|

@@ -3,9 +3,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const quote = document.getElementById("cobranca")
   if (!form || !quote) return
 
-  const placeSelect = form.querySelector("[data-place-select]")
+  const cityCode = form.querySelector("[data-city-code]")
+  const cityQuery = form.querySelector("[data-city-query]")
+  const cityResults = document.getElementById("city-results")
   const customIss = form.querySelector("[data-custom-iss]")
+  const customButton = form.querySelector("[data-city-custom]")
   let timer = null
+  let searchTimer = null
+  let searchRequest = null
 
   const brl = (value) => new Intl.NumberFormat("pt-BR", {
     style: "currency",
@@ -50,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const toggleCustomIss = () => {
-    if (!customIss || !placeSelect) return
-    customIss.hidden = placeSelect.value !== "outro"
+    if (!customIss || !cityCode) return
+    customIss.hidden = cityCode.dataset.needsRate !== "true"
   }
 
   const refresh = () => {
@@ -71,12 +76,90 @@ document.addEventListener("DOMContentLoaded", () => {
     timer = window.setTimeout(refresh, 180)
   }
 
-  form.addEventListener("input", schedule)
+  const chooseCity = (city) => {
+    cityCode.value = city.code
+    cityCode.dataset.needsRate = city.needs_rate ? "true" : "false"
+    cityQuery.value = city.label
+    cityQuery.dataset.chosenLabel = city.label
+    cityResults.hidden = true
+    cityQuery.setAttribute("aria-expanded", "false")
+    toggleCustomIss()
+    schedule()
+  }
+
+  const renderCities = (cities) => {
+    cityResults.replaceChildren()
+    if (!cities.length) {
+      const item = add(cityResults, "li")
+      add(item, "p", "Nenhuma cidade com esse nome. Use “Não acho minha cidade” e informe a alíquota.", "hint")
+    } else {
+      cities.forEach((city) => {
+        const item = add(cityResults, "li")
+        const button = add(item, "button", city.label)
+        button.type = "button"
+        button.setAttribute("role", "option")
+        button.dataset.cityOption = city.code
+        const detail = city.needs_rate ? "Sem alíquota publicada. Você informa entre 2% e 5%." : `Alíquota publicada: ${city.iss_percent}%`
+        add(button, "small", detail)
+        button.addEventListener("click", () => chooseCity(city))
+      })
+    }
+    cityResults.hidden = false
+    cityQuery.setAttribute("aria-expanded", "true")
+  }
+
+  const searchCities = () => {
+    const term = cityQuery.value.trim()
+    if (term.length < 2) {
+      cityResults.hidden = true
+      cityQuery.setAttribute("aria-expanded", "false")
+      return
+    }
+
+    if (searchRequest) searchRequest.abort()
+    searchRequest = new AbortController()
+    const url = new URL(cityQuery.dataset.searchUrl, window.location.origin)
+    url.searchParams.set("q", term)
+    fetch(url, { headers: { Accept: "application/json" }, signal: searchRequest.signal })
+      .then((response) => response.ok ? response.json() : [])
+      .then((cities) => renderCities(cities))
+      .catch((error) => {
+        if (error.name !== "AbortError") cityResults.hidden = true
+      })
+  }
+
+  cityQuery?.addEventListener("input", () => {
+    if (cityQuery.value !== cityQuery.dataset.chosenLabel) {
+      cityCode.value = ""
+      cityCode.dataset.needsRate = "false"
+      toggleCustomIss()
+      schedule()
+    }
+    window.clearTimeout(searchTimer)
+    searchTimer = window.setTimeout(searchCities, 180)
+  })
+
+  customButton?.addEventListener("click", () => {
+    chooseCity({ code: "outro", label: "Outro município", needs_rate: true })
+  })
+
+  document.addEventListener("click", (event) => {
+    if (!cityResults || cityResults.hidden) return
+    if (event.target === cityQuery || cityResults.contains(event.target)) return
+    cityResults.hidden = true
+    cityQuery.setAttribute("aria-expanded", "false")
+  })
+
+  form.addEventListener("input", (event) => {
+    if (event.target === cityQuery) return
+    schedule()
+  })
   form.addEventListener("change", () => {
     toggleCustomIss()
     schedule()
   })
 
   toggleCustomIss()
+  if (cityQuery && cityCode?.value) cityQuery.dataset.chosenLabel = cityQuery.value
   if (form.querySelector("[name='checklist[amount]']")?.value) refresh()
 })
