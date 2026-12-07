@@ -190,15 +190,8 @@ legend {
 
 .city-results small { display: block; color: var(--muted); }
 
-.linkish {
-  margin-top: 0.55rem;
-  background: transparent;
-  color: var(--teal-dark);
-  border: 0;
-  padding: 0;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+.city-field .linkish {
+  margin-top: 1.35rem;
 }
 
 label, legend { cursor: pointer; }
