@@ -42,8 +42,8 @@ class SessionsController < ApplicationController
       redirect_to begin_session(result.user), notice: "Você entrou com o Google."
     when :linked_keeping_password
       redirect_to begin_session(result.user), notice: "Conta vinculada ao Google! Você pode entrar com o Google ou com sua senha do PSI Tributos."
-    when :linked_reset_password
-      redirect_to begin_session(result.user), notice: "Conta vinculada ao Google com segurança! Se quiser também usar uma senha local, defina uma em 'Sua conta'."
+    when :requires_login
+      redirect_to login_path, alert: "Já existe uma conta com esse e-mail. Entre com e-mail e senha primeiro e vincule o Google em 'Sua conta'."
     when :new
       session[:google_signup] = result.signup
       redirect_to google_signup_path

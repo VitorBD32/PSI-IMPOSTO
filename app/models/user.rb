@@ -1,7 +1,6 @@
 class User < ApplicationRecord
   CONSENT_VERSION = "2026-11-30"
   PROVIDERS = %w[password google].freeze
-  ADMIN_EMAIL = "vitordebrito23@gmail.com".freeze
 
   # Comparação de custo igual quando o e-mail não existe, para não revelar contas pelo tempo de resposta.
   DUMMY_PASSWORD_DIGEST = BCrypt::Password.create(SecureRandom.hex(32)).to_s
@@ -29,12 +28,11 @@ class User < ApplicationRecord
   validates :password,
     length: {
       minimum: 12,
-      maximum: 72,
-      too_short: "precisa ter pelo menos 12 caracteres",
-      too_long: "pode ter no máximo 72 caracteres"
+      too_short: "precisa ter pelo menos 12 caracteres"
     },
     if: :password_required?
   validates :password, confirmation: { message: "não é igual à senha" }, if: -> { password.present? }
+  validate :password_within_bcrypt_byte_limit, if: -> { password.present? }
   validate :accepted_current_policy, on: :create
   validate :adult_confirmed, on: :create
 
@@ -47,10 +45,6 @@ class User < ApplicationRecord
     nil
   end
 
-  def admin?
-    email == ADMIN_EMAIL
-  end
-
   def google_linked?
     google_uid.present?
   end
@@ -59,14 +53,12 @@ class User < ApplicationRecord
     password_digest.present?
   end
 
-  def link_google!(uid, verified_owner: false)
-    attrs = {
+  def link_google!(uid)
+    update!(
       google_uid: uid,
       provider: "google",
       session_token: SecureRandom.hex(32)
-    }
-    attrs[:password_digest] = nil unless verified_owner
-    update!(attrs)
+    )
   end
 
   def disable_local_password!
@@ -115,6 +107,12 @@ class User < ApplicationRecord
   private
     def password_required?
       (!google_linked? && password_digest.blank?) || !password.nil?
+    end
+
+    def password_within_bcrypt_byte_limit
+      return if password.to_s.bytesize <= ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED
+
+      errors.add(:password, "pode ter no máximo 72 bytes")
     end
 
     def normalize_identity

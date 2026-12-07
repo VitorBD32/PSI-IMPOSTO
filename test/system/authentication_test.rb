@@ -19,10 +19,10 @@ class AuthenticationTest < ApplicationSystemTestCase
   test "senha errada nao reaparece na pagina" do
     visit login_path
     fill_in "E-mail", with: users(:ana).email
-    fill_in "Senha", with: "senha-que-nao-pode-vazar"
+    fill_in "Senha do PSI Tributos", with: "senha-que-nao-pode-vazar"
     click_button "Entrar"
 
-    assert_text "E-mail ou senha não conferem."
+    assert_text "E-mail ou senha do PSI Tributos não conferem."
     assert_no_text "senha-que-nao-pode-vazar"
   end
 end

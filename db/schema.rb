@@ -38,6 +38,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_113000) do
     t.index ["user_id"], name: "index_feedbacks_on_user_id"
   end
 
+  create_table "rate_limit_entries", primary_key: "key", id: :string, force: :cascade do |t|
+    t.integer "count", default: 0, null: false
+    t.datetime "expires_at", null: false
+    t.index ["expires_at"], name: "index_rate_limit_entries_on_expires_at"
+  end
+
+  create_table "rate_limit_entries", primary_key: "key", id: :string, force: :cascade do |t|
+    t.integer "count", default: 0, null: false
+    t.datetime "expires_at", null: false
+    t.index ["expires_at"], name: "index_rate_limit_entries_on_expires_at"
+  end
+
   create_table "simulations", id: { type: :string, limit: 36 }, force: :cascade do |t|
     t.string "tax_premise_id", limit: 36, null: false
     t.decimal "amount", precision: 12, scale: 2, null: false
@@ -92,6 +104,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_113000) do
     t.string "consent_version", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "admin", default: false, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
     t.index ["session_token"], name: "index_users_on_session_token", unique: true

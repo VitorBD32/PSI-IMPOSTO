@@ -22,6 +22,7 @@ admin:
   id: 01937b00-0000-7000-8000-000000000003
   name: Vitor Brito
   email: vitordebrito23@gmail.com
+  admin: true
   provider: password
   password_digest: <%= BCrypt::Password.create("senha-segura-12", cost: 4) %>
   session_token: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc

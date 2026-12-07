@@ -20,10 +20,12 @@ module Auth
       existing_by_email = User.find_by(email: email)
       if existing_by_email
         if existing_by_email.google_uid.blank?
-          verified_owner = (@current_user&.id == existing_by_email.id)
-          existing_by_email.link_google!(uid, verified_owner: verified_owner)
-          status = verified_owner ? :linked_keeping_password : :linked_reset_password
-          Result.new(status: status, user: existing_by_email, signup: nil)
+          if @current_user&.id == existing_by_email.id
+            existing_by_email.link_google!(uid)
+            Result.new(status: :linked_keeping_password, user: existing_by_email, signup: nil)
+          else
+            Result.new(status: :requires_login, user: nil, signup: nil)
+          end
         else
           Result.new(status: :conflict, user: nil, signup: nil)
         end

@@ -12,6 +12,10 @@
     <% if current_user %>
       <script src="/feedback.js" defer></script>
     <% end %>
+    <% if Rails.env.production? %>
+      <script src="/vercel-analytics.js" defer></script>
+      <script defer src="/_vercel/insights/script.js"></script>
+    <% end %>
   </head>
 
   <body class="<%= ["entry-page", @entry_scene].compact.join(" ") if @entry_page %>">

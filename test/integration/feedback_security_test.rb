@@ -98,4 +98,24 @@ class FeedbackSecurityTest < ActionDispatch::IntegrationTest
     assert_match "Sugestao da Bia sobre relatorio", response.body
     assert_match "vitordebrito23@gmail.com", response.body
   end
+
+  test "cadastro comum nao concede privilegio de administrador mesmo tentando forjar admin" do
+    post signup_path, params: {
+      user: {
+        name: "Atacante",
+        email: "atacante-admin@example.com",
+        password: "senha-muito-segura-123",
+        password_confirmation: "senha-muito-segura-123",
+        adult: "1",
+        accepted_privacy: "1",
+        admin: true
+      }
+    }
+
+    user = User.find_by!(email: "atacante-admin@example.com")
+    assert_not user.admin?
+
+    get feedbacks_path
+    assert_redirected_to root_path
+  end
 end
