@@ -2,15 +2,13 @@ module Production
   class AccountGuard
     class AccountsLost < StandardError; end
 
-    TABLES = {
-      "users" => %w[id email password_digest google_uid provider session_token],
-      "simulations" => %w[id user_id],
-      "checklists" => %w[id user_id],
-      "feedbacks" => %w[id user_id]
-    }.freeze
-
     def self.snapshot
-      TABLES.to_h { |table, columns| [ table, identity_rows(table, columns) ] }
+      {
+        "users" => user_rows,
+        "simulations" => owned_rows(Simulation),
+        "checklists" => owned_rows(Checklist),
+        "feedbacks" => owned_rows(Feedback)
+      }
     end
 
     def self.verify!(before)
@@ -25,17 +23,16 @@ module Production
       end
     end
 
-    def self.identity_rows(table, columns)
-      connection = ActiveRecord::Base.connection
-      return nil unless connection.data_source_exists?(table)
+    def self.user_rows
+      return nil unless User.table_exists?
 
-      selected = columns & connection.columns(table).map(&:name)
-      return [] if selected.empty?
+      User.order(:id).pluck(:id, :email, :password_digest, :google_uid, :provider, :session_token)
+    end
 
-      quoted_table = connection.quote_table_name(table)
-      quoted_columns = selected.map { |column| connection.quote_column_name(column) }.join(", ")
-      order = connection.quote_column_name("id")
-      connection.select_rows("SELECT #{quoted_columns} FROM #{quoted_table} ORDER BY #{order}")
+    def self.owned_rows(model)
+      return nil unless model.table_exists?
+
+      model.order(:id).pluck(:id, :user_id)
     end
   end
 end
