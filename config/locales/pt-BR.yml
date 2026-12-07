@@ -20,6 +20,10 @@ pt-BR:
         income_tax_filed: "Declaração de imposto de renda"
         iss_current: "ISS"
         inss_individual: "INSS"
+        place_code: "Município"
+        amount: "Preço da sessão"
+        quantity: "Sessões no mês"
+        iss_rate: "Alíquota do ISS"
       feedback:
         message: "Comentário"
       user:

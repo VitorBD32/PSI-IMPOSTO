@@ -25,7 +25,9 @@ Rails.application.routes.draw do
 
   resources :feedbacks, only: %i[ index create ]
   resources :simulations, only: %i[ index create show destroy ], constraints: { id: UUID_V7_REGEX }
-  resources :checklists, only: %i[ new create show ], constraints: { id: UUID_V7_REGEX }
+  resources :checklists, only: %i[ new create show ], constraints: { id: UUID_V7_REGEX } do
+    collection { get :preview }
+  end
   get "premissas", to: "pages#premises", as: :premises
   get "cronograma", to: "pages#timeline", as: :timeline
 

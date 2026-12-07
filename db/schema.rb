@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_30_180000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_113000) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "checklists", id: { type: :string, limit: 36 }, force: :cascade do |t|
     t.boolean "receita_saude", null: false
     t.boolean "carne_leao", null: false
@@ -20,6 +23,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_30_180000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "user_id", limit: 36
+    t.string "place_code"
+    t.decimal "amount", precision: 12, scale: 2
+    t.integer "quantity", default: 1, null: false
+    t.decimal "iss_rate", precision: 8, scale: 6
     t.index ["user_id"], name: "index_checklists_on_user_id"
   end
 

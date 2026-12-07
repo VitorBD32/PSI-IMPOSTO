@@ -1,0 +1,29 @@
+<p class="eyebrow">Cobrança com os itens marcados</p>
+<h2 id="cobranca-titulo">Paciente pagaria</h2>
+<% if charge.ok %>
+  <p class="figure"><%= reais(charge.patient_pays) %></p>
+  <p>
+    <%= charge.quantity %> <%= charge.quantity == 1 ? "sessão" : "sessões" %> de <%= reais(charge.session_amount) %>.
+    Dá <%= reais(charge.per_session) %> por sessão, com <%= reais(charge.added_total) %> de tributos por fora.
+  </p>
+  <p>Você fica com o preço combinado, <%= reais(charge.keeps) %>.</p>
+  <% if charge.place_name.present? %>
+    <p class="hint"><%= charge.place_name %>. <%= charge.legal_basis %></p>
+  <% end %>
+  <ul class="quote-lines">
+    <% charge.lines.each do |item| %>
+      <li class="<%= item.included ? "is-on" : "is-off" %>">
+        <span>
+          <%= item.label %>
+          <small><%= item.detail %><% if item.note.present? %> · <%= item.note %><% end %></small>
+        </span>
+        <strong><%= item.included ? reais(item.amount) : "—" %></strong>
+      </li>
+    <% end %>
+  </ul>
+  <% charge.notes.each do |note| %>
+    <p class="hint"><%= note %></p>
+  <% end %>
+<% else %>
+  <p><%= charge.message %></p>
+<% end %>

@@ -1,4 +1,8 @@
-$bin = "C:\Program Files\PostgreSQL\17\bin"
+$bin = @("18", "17") |
+  ForEach-Object { "C:\Program Files\PostgreSQL\$_\bin" } |
+  Where-Object { Test-Path (Join-Path $_ "pg_ctl.exe") } |
+  Select-Object -First 1
+if (-not $bin) { throw "PostgreSQL 18 ou 17 não encontrado." }
 $data = Join-Path $env:LOCALAPPDATA "calculadora-tributos-pg"
 New-Item -ItemType Directory -Force -Path $data | Out-Null
 

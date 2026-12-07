@@ -46,18 +46,24 @@ class CalculationsTest < ApplicationSystemTestCase
     assert_text "precisa ser maior que zero"
   end
 
-  test "checklist percorre as cinco perguntas" do
+  test "checklist soma o tributo de cada sim conforme o municipio" do
     visit new_checklist_path
 
+    fill_in "Preço de cada sessão", with: "150"
+    fill_in "Sessões neste mês", with: "20"
+    select "São Paulo — SP", from: "Município do consultório"
     choose "Não", name: "checklist[receita_saude]"
     choose "Sim", name: "checklist[carne_leao]"
     choose "Sim", name: "checklist[income_tax_filed]"
     choose "Sim", name: "checklist[iss_current]"
     choose "Não", name: "checklist[inss_individual]"
+
+    assert_text "3.195,60"
     click_button "Ver o que falta"
 
     assert_text "2 pontos para acertar"
     assert_text "Recibo de toda sessão no Receita Saúde?"
     assert_text "INSS como contribuinte individual?"
+    assert_text "3.195,60"
   end
 end

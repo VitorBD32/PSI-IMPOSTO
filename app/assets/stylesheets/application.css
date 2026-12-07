@@ -330,6 +330,54 @@ dd { margin: 0.15rem 0 0; font-family: var(--serif); font-size: 1.3rem; }
   border-radius: 0.7rem;
 }
 
+.checklist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr);
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.2rem;
+}
+
+.checklist-layout .panel { margin-bottom: 0; }
+
+.quote-card {
+  position: sticky;
+  top: 5.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1.25rem;
+}
+
+.quote-card .figure { color: var(--teal-dark); }
+
+.quote-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.quote-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.quote-lines small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.quote-lines .is-off { color: var(--muted); }
+.quote-lines strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+[data-custom-iss][hidden] { display: none; }
+
 .site-footer {
   margin-top: 2rem;
   padding: 1.5rem 0 2.5rem;
@@ -613,6 +661,11 @@ body.entry-page nav a[aria-current="page"] {
 .danger-zone { border-color: #e4c4bf; }
 
 code { font-size: 0.92em; }
+
+@media (max-width: 860px) {
+  .checklist-layout { grid-template-columns: 1fr; }
+  .quote-card { position: static; order: -1; }
+}
 
 @media (max-width: 720px) {
   .header-bar { align-items: flex-start; flex-direction: column; }

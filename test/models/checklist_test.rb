@@ -7,7 +7,10 @@ class ChecklistTest < ActiveSupport::TestCase
       carne_leao: false,
       income_tax_filed: true,
       iss_current: false,
-      inss_individual: true
+      inss_individual: true,
+      place_code: "sao-paulo",
+      amount: "150",
+      quantity: 8
     )
 
     assert_equal [ :carne_leao, :iss_current ], checklist.pending_questions.keys

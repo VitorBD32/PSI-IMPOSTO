@@ -15,6 +15,12 @@
     </ul>
   <% end %>
 
+  <% if @charge&.ok %>
+    <section class="quote-card" aria-labelledby="cobranca-titulo">
+      <%= render "charge", charge: @charge %>
+    </section>
+  <% end %>
+
   <h2>Como você respondeu</h2>
   <table>
     <caption>Respostas deste checklist</caption>

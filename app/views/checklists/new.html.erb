@@ -1,38 +1,81 @@
 <% content_for(:title) { "Checklist para 2027" } %>
+<% content_for(:head) do %>
+  <script src="/checklist.js?v=2" defer></script>
+<% end %>
 
 <section class="hero">
   <p class="eyebrow">Antes da regra nova</p>
   <h1>Coloque a rotina em ordem</h1>
-  <p class="lede">A cartilha trata cada “não” como um ponto para acertar agora. Imposto de renda, carnê-leão, ISS e INSS não mudam por causa da CBS e do IBS, mas a casa fiscal precisa estar em dia.</p>
+  <p class="lede">Cada sim soma o tributo daquele item ao preço da sessão, no mesmo espírito da simulação que repassa a conta ao paciente. O município define a alíquota e a base do ISS. CBS e IBS entram sempre, com a regra de 2027.</p>
 </section>
 
-<%= form_with model: @checklist, class: "panel" do |form| %>
-  <% if @checklist.errors.any? %>
-    <div class="banner error" role="alert">
-      <h2>Responda sim ou não em cada item</h2>
-      <ul>
-        <% @checklist.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<div class="checklist-layout">
+  <%= form_with model: @checklist, class: "panel", data: { checklist_quote: true, preview_url: preview_checklists_path } do |form| %>
+    <% if @checklist.errors.any? %>
+      <div class="banner error" role="alert">
+        <h2>Revise o preço, o município e cada sim ou não</h2>
+        <ul>
+          <% @checklist.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
 
-  <% Checklist::QUESTIONS.each do |attribute, label| %>
     <fieldset>
-      <legend><%= label %></legend>
-      <div class="choices compact">
-        <label class="choice">
-          <%= form.radio_button attribute, true, required: true %>
-          <span>Sim</span>
-        </label>
-        <label class="choice">
-          <%= form.radio_button attribute, false %>
-          <span>Não</span>
-        </label>
+      <legend>Preço que entra na cobrança</legend>
+      <div class="field">
+        <%= form.label :amount, "Preço de cada sessão" %>
+        <%= form.text_field :amount, inputmode: "decimal", autocomplete: "off", required: true, value: @checklist.amount %>
+        <p class="hint">Aceita 150, 150,00 ou 1.500,00. Este é o valor combinado, antes dos tributos.</p>
+      </div>
+      <div class="field">
+        <%= form.label :quantity, "Sessões neste mês" %>
+        <%= form.number_field :quantity, min: 1, max: 200, step: 1, required: true %>
+        <p class="hint">INSS e carnê-leão usam a soma do mês. Vinte sessões de R$ 150 formam R$ 3.000.</p>
       </div>
     </fieldset>
+
+    <fieldset>
+      <legend>Onde você atende</legend>
+      <div class="field">
+        <%= form.label :place_code, "Município do consultório" %>
+        <%= form.select :place_code, Tax::Places.all.map { |place| [ place.label, place.code ] } + [ [ "Outro município", "outro" ] ], { include_blank: "Escolha o município" }, required: true, data: { place_select: true } %>
+        <p class="hint" data-place-basis>O ISS da psicologia incide sobre o preço do serviço. A alíquota muda conforme a lei de cada município.</p>
+      </div>
+      <div class="field" data-custom-iss <%= "hidden" unless @checklist.place_code == "outro" %>>
+        <%= form.label :iss_percent, "Alíquota do ISS no seu município (%)" %>
+        <%= form.text_field :iss_percent, inputmode: "decimal", autocomplete: "off" %>
+        <p class="hint">Entre 2 e 5, como a lei do município fixar para o item 4.16. Exemplo: 2 ou 3,5.</p>
+      </div>
+    </fieldset>
+
+    <% Checklist::QUESTIONS.each do |attribute, label| %>
+      <fieldset>
+        <legend><%= label %></legend>
+        <div class="choices compact">
+          <label class="choice">
+            <%= form.radio_button attribute, true, required: true %>
+            <span>Sim</span>
+          </label>
+          <label class="choice">
+            <%= form.radio_button attribute, false %>
+            <span>Não</span>
+          </label>
+        </div>
+      </fieldset>
+    <% end %>
+
+    <%= form.submit "Ver o que falta", class: "button primary" %>
   <% end %>
 
-  <%= form.submit "Ver o que falta", class: "button primary" %>
-<% end %>
+  <aside id="cobranca" class="quote-card" aria-live="polite" aria-labelledby="cobranca-titulo">
+    <% if @charge %>
+      <%= render "charge", charge: @charge %>
+    <% else %>
+      <p class="eyebrow">Cobrança com os itens marcados</p>
+      <h2 id="cobranca-titulo">Valor da cobrança</h2>
+      <p>Informe o preço da sessão. Cada sim soma o tributo daquele item. CBS e IBS já entram como na simulação de 2027.</p>
+    <% end %>
+  </aside>
+</div>
