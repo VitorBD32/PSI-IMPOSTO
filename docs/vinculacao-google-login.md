@@ -93,7 +93,7 @@ No modelo `User`, o login por senha funciona sempre que `password_digest.present
 class User < ApplicationRecord
   CONSENT_VERSION = "2026-11-30"
   PROVIDERS = %w[password google].freeze
-  ADMIN_EMAIL = "vitordebrito23@gmail.com".freeze
+  ADMIN_EMAIL = "admin@example.com".freeze
 
   # ... código existente ...
 
@@ -307,9 +307,9 @@ Na view `app/views/accounts/show.html.erb`, o texto deixa explícito que a senha
 
 ---
 
-## 5. Acesso Administrativo aos Feedbacks (`vitordebrito23@gmail.com`)
+## 5. Acesso Administrativo aos Feedbacks (`admin@example.com`)
 
-Para que o administrador **`vitordebrito23@gmail.com`** (logado tanto via Google quanto via e-mail e senha vinculada) tenha acesso exclusivo às sugestões de melhorias enviadas pelos usuários na tabela `feedbacks`, a implementação também não exige novas migrations nem gems extras.
+Para que o administrador **`admin@example.com`** (logado tanto via Google quanto via e-mail e senha vinculada) tenha acesso exclusivo às sugestões de melhorias enviadas pelos usuários na tabela `feedbacks`, a implementação também não exige novas migrations nem gems extras.
 
 ### Como funciona a regra de permissão
 
@@ -321,7 +321,7 @@ Como o e-mail no modelo `User` é sempre normalizado (`downcase` e `strip`) e va
 # app/models/user.rb
 
 class User < ApplicationRecord
-  ADMIN_EMAIL = "vitordebrito23@gmail.com".freeze
+  ADMIN_EMAIL = "admin@example.com".freeze
 
   # ... código existente ...
 
@@ -331,7 +331,7 @@ class User < ApplicationRecord
 end
 ```
 
-> **Segurança:** Caso o cadastro aberto por senha não tenha confirmação por e-mail, recomenda-se que a conta `vitordebrito23@gmail.com` seja criada ou vinculada via Google (`google_uid.present?`) ou já esteja previamente cadastrada pelo próprio administrador, garantindo que ninguém mais possa registrar esse endereço.
+> **Segurança:** Caso o cadastro aberto por senha não tenha confirmação por e-mail, recomenda-se que a conta `admin@example.com` seja criada ou vinculada via Google (`google_uid.present?`) ou já esteja previamente cadastrada pelo próprio administrador, garantindo que ninguém mais possa registrar esse endereço.
 
 ---
 
@@ -386,7 +386,7 @@ end
 
 ### Passo 3: Criar a tela de visualização de feedbacks (`app/views/feedbacks/index.html.erb`) e link no menu
 
-Na barra de navegação em [`app/views/layouts/application.html.erb`](../app/views/layouts/application.html.erb), o link **Feedbacks** só aparece quando `vitordebrito23@gmail.com` estiver logado:
+Na barra de navegação em [`app/views/layouts/application.html.erb`](../app/views/layouts/application.html.erb), o link **Feedbacks** só aparece quando `admin@example.com` estiver logado:
 
 ```erb
 <% if current_user %>
@@ -569,7 +569,7 @@ Com essa restrição (`constraints: { id: UUID_V7_REGEX }`):
 | :--- | :--- |
 | **Complexidade de implementação** | **Baixa** (usa recursos nativos do Rails 8 e `SecureRandom.uuid_v7` do Ruby 3.4, sem nenhuma gem extra). |
 | **Chaves Primárias e URLs (`UUID v7`)** | **Blindadas** contra ataques de enumeração de URL (IDOR), com `constraints` de rota e escopo `current_user`, mantendo ordenação cronológica em índices B-Tree. |
-| **Acesso Admin (`vitordebrito23@gmail.com`)** | Verificado via `current_user.admin?`, liberando a rota `/feedbacks` tanto quando você logar pelo botão do Google quanto pela senha vinculada. |
+| **Acesso Admin (`admin@example.com`)** | Verificado via `current_user.admin?`, liberando a rota `/feedbacks` tanto quando você logar pelo botão do Google quanto pela senha vinculada. |
 | **Proteção Anti-Hijacking e Força Bruta** | Vínculo Google invalida senhas pré-cadastradas não verificadas, rotaciona `session_token` e aplica Rate Limiting duplo (por IP e por e-mail). |
 
 

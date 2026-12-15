@@ -87,7 +87,7 @@ class FeedbackSecurityTest < ActionDispatch::IntegrationTest
     assert_match "Acesso restrito ao administrador", response.body
   end
 
-  test "administrador vitordebrito23@gmail.com visualiza feedbacks de todos os usuarios" do
+  test "administrador visualiza feedbacks de todos os usuarios" do
     users(:ana).feedbacks.create!(message: "Sugestao da Ana para comparacao")
     users(:bia).feedbacks.create!(message: "Sugestao da Bia sobre relatorio")
 
@@ -96,7 +96,7 @@ class FeedbackSecurityTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_match "Sugestao da Ana para comparacao", response.body
     assert_match "Sugestao da Bia sobre relatorio", response.body
-    assert_match "vitordebrito23@gmail.com", response.body
+    assert_match users(:admin).email, response.body
   end
 
   test "cadastro comum nao concede privilegio de administrador mesmo tentando forjar admin" do
